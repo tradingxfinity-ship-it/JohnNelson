@@ -47,3 +47,6 @@ next-env.d.ts
 
 # Zillow collection progress (contains street addresses; keep out of the public repo)
 .portfolio-cache/
+
+# Signed forms and other private files; never commit
+/private/
