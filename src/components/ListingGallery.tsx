@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import type { ListingPhoto } from "@/lib/listings";
+import type { ListingPhoto } from "@/lib/listingFormat";
 import { openPhotoViewer } from "./AlbumViewer";
 
 /** A listing's lead photo with up to four more beside it; any photo opens the full gallery. */

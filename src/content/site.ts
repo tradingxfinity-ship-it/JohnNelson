@@ -104,6 +104,9 @@ export const site = {
       type: "House",
       details: ["3 bd", "2 ba", "2,142 sqft"],
       highlight: "Private backyard",
+      /** Approximate map position */
+      lat: 29.46,
+      lng: -98.73,
       image: {
         src: "/images/carson-cove.webp",
         alt: "Brick single-story home with an arched entry and two-car garage at 12107 Carson Cove",
@@ -119,6 +122,9 @@ export const site = {
       type: "House",
       details: ["2 bd", "1 ba", "1,097 sqft"],
       highlight: "Cozy fireplace",
+      /** Approximate map position */
+      lat: 29.5679,
+      lng: -98.5305,
       image: {
         src: "/images/knights-wood.webp",
         alt: "White cottage-style home with a metal roof under a large oak at 2210 Knights Wood",
@@ -134,6 +140,9 @@ export const site = {
       type: "Lot",
       details: ["Land"],
       highlight: "Scenic Hill Country views",
+      /** Approximate map position */
+      lat: 29.85,
+      lng: -98.28,
       image: {
         src: "/images/whispering-hills-lot.webp",
         alt: "Wooded Hill Country lot with cedar trees and tall grass at 1645 Whispering Hills",
@@ -150,6 +159,8 @@ export const site = {
     type: string;
     details: string[];
     highlight: string;
+    lat?: number;
+    lng?: number;
     image: NonNullable<SiteImage>;
   }[],
 

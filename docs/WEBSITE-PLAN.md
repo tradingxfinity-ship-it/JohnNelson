@@ -45,7 +45,8 @@ SEO work on the site:
 - 🟡 Vercel Web Analytics code added; turn it on in the Vercel project's Analytics tab
 - ⏸ Regular blog posts, reviewed by John and Irma
 - ⏸ Google Business Profile (John's account)
-- ❌ When the MLS feed is live: city pages with live listings, and listings in the sitemap
+- ✅ Search page (December 1, 2026): map with price pins, sorting, size/land/year filters folded on phones, "Email me new listings" requests (sent to John and Irma as leads; they set up the alerts), and 12 area search pages at `/homes-for-sale/<area>` (`src/content/searchPlaces.ts`)
+- ⏸ When the MLS feed is live: area search pages and listing pages join the sitemap and become indexable automatically; check each area's city/ZIP matches against real data
 
 ### MLS data: LERA MLS via IDX
 - John's MLS is **LERA MLS** (✅ confirmed November 2026 that he is an active member), the former San Antonio Board of Realtors MLS (renamed August 2025, leramls.com).

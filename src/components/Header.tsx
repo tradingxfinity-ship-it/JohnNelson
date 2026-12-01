@@ -33,7 +33,11 @@ export function Header() {
   }, [open]);
 
   // A section stays active on its subpages, e.g. /blog on /blog/some-post
-  const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+  const isActive = (href: string) =>
+    pathname === href ||
+    (href !== "/" && pathname.startsWith(`${href}/`)) ||
+    // Area search pages belong to Search homes
+    (href === "/homes" && pathname.startsWith("/homes-for-sale/"));
   const linkClass = (href: string) =>
     `relative py-2 text-[15px] font-medium transition-colors hover:text-blue ${
       isActive(href) ? "text-blue after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-red" : "text-slate"

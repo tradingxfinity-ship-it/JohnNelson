@@ -5,7 +5,7 @@
  */
 
 export type InquiryEmailInput = {
-  type: "buy" | "sell" | "rent";
+  type: "buy" | "sell" | "rent" | "alert";
   name: string;
   email: string;
   phone?: string;
@@ -25,9 +25,9 @@ const LINE = "#E3E7ED";
 const CLOUD = "#F5F6F9";
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 
-const HEADLINES = { buy: "wants to buy a home", sell: "wants to sell a home", rent: "is looking for a rental" };
-const LABELS = { buy: "Buying inquiry", sell: "Home valuation request", rent: "Rental inquiry" };
-const REPLY_SUBJECTS = { buy: "Your home search", sell: "Your home valuation", rent: "Your rental search" };
+const HEADLINES = { buy: "wants to buy a home", sell: "wants to sell a home", rent: "is looking for a rental", alert: "wants alerts for new listings" };
+const LABELS = { buy: "Buying inquiry", sell: "Home valuation request", rent: "Rental inquiry", alert: "Listing alert request" };
+const REPLY_SUBJECTS = { buy: "Your home search", sell: "Your home valuation", rent: "Your rental search", alert: "Your home search alerts" };
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);

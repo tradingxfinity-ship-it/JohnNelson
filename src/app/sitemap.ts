@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { publishedAreas } from "@/content/areas";
 import { getPosts } from "@/lib/blog";
-import { ourListings } from "@/lib/listings";
+import { searchPlaces } from "@/content/searchPlaces";
+import { feedConfigured, ourListings } from "@/lib/listings";
 import { SITE_URL } from "@/lib/siteUrl";
 
 export const revalidate = 3600;
@@ -33,6 +34,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...PAGES.map((path) => ({ url: `${SITE_URL}${path}` })),
     ...(publishedAreas.length ? ["/areas", ...publishedAreas.map((a) => `/areas/${a.slug}`)] : []).map((path) => ({ url: `${SITE_URL}${path}` })),
+    // Area search pages only once the MLS feed fills them
+    ...(feedConfigured() ? searchPlaces.map((p) => ({ url: `${SITE_URL}/homes-for-sale/${p.slug}` })) : []),
     ...getPosts().map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: p.date })),
     ...listings.map((l) => ({ url: `${SITE_URL}/homes/${encodeURIComponent(l.ListingKey)}` })),
   ];

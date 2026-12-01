@@ -11,57 +11,15 @@ import { site } from "@/content/site";
  * served in the same shape, so the pages work before the feed is connected.
  */
 
-export type ListingPhoto = { url: string; width?: number; height?: number };
+import {
+  PAGE_SIZE,
+  type Listing,
+  type ListingFilters,
+  type ListingResults,
+  type SortKey,
+} from "./listingFormat";
 
-export type Listing = {
-  /** Stable key used in the page URL */
-  ListingKey: string;
-  ListingId?: string;
-  StandardStatus: string;
-  ListPrice: number;
-  /** Null when the seller has withheld the address from internet display */
-  UnparsedAddress: string | null;
-  City: string;
-  StateOrProvince: string;
-  PostalCode: string;
-  PropertyType: string;
-  BedroomsTotal?: number;
-  BathroomsTotalInteger?: number;
-  LivingArea?: number;
-  LotSizeAcres?: number;
-  YearBuilt?: number;
-  PublicRemarks?: string;
-  ListAgentFullName?: string;
-  ListOfficeName?: string;
-  ListOfficePhone?: string;
-  ModificationTimestamp?: string;
-  Media: ListingPhoto[];
-  /** True for the team's own listings */
-  isOurs: boolean;
-};
-
-export type ListingFilters = {
-  area?: string;
-  minPrice?: number;
-  maxPrice?: number;
-  beds?: number;
-  baths?: number;
-  type?: string;
-  page?: number;
-};
-
-export type ListingResults = {
-  listings: Listing[];
-  total: number;
-  page: number;
-  pageSize: number;
-  /** "lera" when results come from the LERA MLS feed; "site" for the team's own listings */
-  source: "lera" | "site";
-  /** When the feed was last read (LERA source only) */
-  fetchedAt?: string;
-};
-
-export const PAGE_SIZE = 24;
+export * from "./listingFormat";
 
 /** LERA allows refreshing no less often than every 12 hours; read the feed hourly. */
 const REVALIDATE_SECONDS = 60 * 60;
@@ -92,12 +50,6 @@ export async function getListing(key: string): Promise<{ listing: Listing; sourc
   return listing ? { listing, source: "lera" } : null;
 }
 
-export const PROPERTY_TYPES = [
-  { value: "Residential", label: "Homes" },
-  { value: "Land", label: "Land" },
-  { value: "Residential Income", label: "Multi-family" },
-  { value: "Residential Lease", label: "Rentals" },
-];
 
 // ---------- LERA MLS (RESO Web API) ----------
 
@@ -116,6 +68,8 @@ const SELECT = [
   "LivingArea",
   "LotSizeAcres",
   "YearBuilt",
+  "Latitude",
+  "Longitude",
   "PublicRemarks",
   "ListAgentFullName",
   "ListOfficeName",
@@ -146,6 +100,13 @@ async function leraQuery({ filter, top, skip, orderby }: { filter: string; top: 
   return (await res.json()) as { value: ResoRow[]; "@odata.count"?: number };
 }
 
+const LERA_SORTS: Record<SortKey, string> = {
+  newest: "OnMarketDate desc",
+  "price-asc": "ListPrice asc",
+  "price-desc": "ListPrice desc",
+  size: "LivingArea desc",
+};
+
 async function searchLera(f: ListingFilters, oursOnly = false): Promise<ListingResults> {
   const q = (s: string) => `'${s.replace(/'/g, "''")}'`;
   const clauses = [
@@ -156,19 +117,25 @@ async function searchLera(f: ListingFilters, oursOnly = false): Promise<ListingR
   if (oursOnly) clauses.push(`ListOfficeMlsId eq ${q(process.env.LERA_OFFICE_MLS_ID!)}`);
   const area = f.area?.trim();
   if (area) clauses.push(/^\d{5}$/.test(area) ? `PostalCode eq ${q(area)}` : `contains(tolower(City), ${q(area.toLowerCase())})`);
+  if (f.place) {
+    const either = [...f.place.cities.map((c) => `City eq ${q(c)}`), ...f.place.zips.map((z) => `PostalCode eq ${q(z)}`)];
+    if (either.length) clauses.push(`(${either.join(" or ")})`);
+  }
   if (f.minPrice) clauses.push(`ListPrice ge ${f.minPrice}`);
   if (f.maxPrice) clauses.push(`ListPrice le ${f.maxPrice}`);
   if (f.beds) clauses.push(`BedroomsTotal ge ${f.beds}`);
   if (f.baths) clauses.push(`BathroomsTotalInteger ge ${f.baths}`);
   if (f.type) clauses.push(`PropertyType eq ${q(f.type)}`);
+  if (f.minSqft) clauses.push(`LivingArea ge ${f.minSqft}`);
+  if (f.minAcres) clauses.push(`LotSizeAcres ge ${f.minAcres}`);
+  if (f.minYear) clauses.push(`YearBuilt ge ${f.minYear}`);
 
   const page = Math.max(1, f.page ?? 1);
-  const data = await leraQuery({
-    filter: clauses.join(" and "),
-    top: PAGE_SIZE,
-    skip: (page - 1) * PAGE_SIZE,
-    orderby: "ModificationTimestamp desc",
-  });
+  const query = { filter: clauses.join(" and "), top: PAGE_SIZE, skip: (page - 1) * PAGE_SIZE };
+  // Not every feed supports every sort field; fall back to most recently updated
+  const data = await leraQuery({ ...query, orderby: LERA_SORTS[f.sort ?? "newest"] }).catch(() =>
+    leraQuery({ ...query, orderby: "ModificationTimestamp desc" }),
+  );
   const listings = data.value.map(fromReso).filter(displayable);
   return {
     listings,
@@ -200,6 +167,8 @@ function fromReso(r: ResoRow): Listing {
     LivingArea: num("LivingArea"),
     LotSizeAcres: num("LotSizeAcres"),
     YearBuilt: num("YearBuilt"),
+    Latitude: num("Latitude"),
+    Longitude: num("Longitude"),
     PublicRemarks: str("PublicRemarks"),
     ListAgentFullName: str("ListAgentFullName"),
     ListOfficeName: str("ListOfficeName"),
@@ -244,6 +213,8 @@ function siteListings(): Listing[] {
       BathroomsTotalInteger: n(/([\d.]+)\s*ba/),
       LivingArea: n(/([\d,]+)\s*sqft/),
       PublicRemarks: l.highlight,
+      Latitude: l.lat,
+      Longitude: l.lng,
       ListAgentFullName: site.brokerage.agent,
       ListOfficeName: site.name,
       ListOfficePhone: site.contact.phoneDisplay,
@@ -256,31 +227,26 @@ function siteListings(): Listing[] {
 /** The site only holds the team's own listings, so every result here is theirs. */
 function searchSite(f: ListingFilters): ListingResults {
   const area = f.area?.trim().toLowerCase();
+  const inPlace = (l: Listing) => !f.place || f.place.cities.includes(l.City) || f.place.zips.includes(l.PostalCode);
   const listings = siteListings().filter(
     (l) =>
+      inPlace(l) &&
       (!area || l.City.toLowerCase().includes(area) || l.PostalCode === area) &&
       (!f.minPrice || l.ListPrice >= f.minPrice) &&
       (!f.maxPrice || l.ListPrice <= f.maxPrice) &&
       (!f.beds || (l.BedroomsTotal ?? 0) >= f.beds) &&
       (!f.baths || (l.BathroomsTotalInteger ?? 0) >= f.baths) &&
-      (!f.type || l.PropertyType === f.type),
+      (!f.type || l.PropertyType === f.type) &&
+      (!f.minSqft || (l.LivingArea ?? 0) >= f.minSqft) &&
+      (!f.minAcres || (l.LotSizeAcres ?? 0) >= f.minAcres) &&
+      (!f.minYear || (l.YearBuilt ?? 0) >= f.minYear),
   );
+  const by: Record<SortKey, (a: Listing, b: Listing) => number> = {
+    newest: () => 0,
+    "price-asc": (a, b) => a.ListPrice - b.ListPrice,
+    "price-desc": (a, b) => b.ListPrice - a.ListPrice,
+    size: (a, b) => (b.LivingArea ?? 0) - (a.LivingArea ?? 0),
+  };
+  listings.sort(by[f.sort ?? "newest"]);
   return { listings, total: listings.length, page: 1, pageSize: PAGE_SIZE, source: "site" };
 }
-
-// ---------- Formatting ----------
-
-export const formatPrice = (n: number) =>
-  n ? n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }) : "Price on request";
-
-export function listingFacts(l: Listing) {
-  return [
-    l.BedroomsTotal != null && `${l.BedroomsTotal} bd`,
-    l.BathroomsTotalInteger != null && `${l.BathroomsTotalInteger} ba`,
-    l.LivingArea != null && `${l.LivingArea.toLocaleString("en-US")} sqft`,
-    l.LotSizeAcres != null && l.PropertyType === "Land" && `${l.LotSizeAcres} acres`,
-  ].filter(Boolean) as string[];
-}
-
-export const listingTitle = (l: Listing) => l.UnparsedAddress ?? `Home in ${l.City}`;
-export const listingPlace = (l: Listing) => `${l.City}, ${l.StateOrProvince} ${l.PostalCode}`.trim();

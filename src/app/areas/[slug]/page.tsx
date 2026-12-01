@@ -11,6 +11,7 @@ import { TopicGrid, TopicHero } from "@/components/TopicPage";
 import { ArrowLink, Container, Eyebrow, Section } from "@/components/ui";
 import { areas, getArea } from "@/content/areas";
 import { portfolio } from "@/content/portfolio";
+import { searchPlaces } from "@/content/searchPlaces";
 import { ourListings } from "@/lib/listings";
 import { breadcrumbs } from "@/lib/structuredData";
 
@@ -76,7 +77,10 @@ export default async function AreaPage({ params }: Props) {
         image={area.image}
         imageAlt={area.image.alt}
         caption={area.caption}
-        primary={{ href: `/homes?area=${encodeURIComponent(area.name)}`, label: "Search homes" }}
+        primary={{
+          href: searchPlaces.some((p) => p.slug === area.slug) ? `/homes-for-sale/${area.slug}` : "/homes",
+          label: `${area.name} homes for sale`,
+        }}
       >
         {area.intro.map((p) => (
           <p key={p}>{p}</p>

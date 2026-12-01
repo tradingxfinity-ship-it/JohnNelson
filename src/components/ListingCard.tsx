@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatPrice, listingFacts, listingPlace, listingTitle, type Listing } from "@/lib/listings";
+import { formatPrice, listingFacts, listingPlace, listingTitle, type Listing } from "@/lib/listingFormat";
 
 /** A listing in a results grid. Shows the listing brokerage, as LERA's IDX rules require. */
 export function ListingCard({ listing, priority = false }: { listing: Listing; priority?: boolean }) {
