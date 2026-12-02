@@ -37,7 +37,7 @@ Ruled out for SEO: **Buying Buddy**. Its SEO page says server pre-rendering cove
 
 SEO work on the site:
 - ✅ Real canonical address, sitemap, robots file, share images (November 25, 2026)
-- ❌ Custom domain (a vercel.app address is a weak base), then Google Search Console
+- ✅ Custom domain www.getitsoldrealty.com (canonical and sitemap use it); Google Search Console verified as a Domain property (DNS TXT at GoDaddy)
 - ✅ Business structured data on every page (no star ratings: Google doesn't accept a business marking up its own reviews)
 - ✅ San Antonio or Hill Country in every main page title
 - ✅ Area pages published November 26, 2026 at `/areas`: Canyon Lake, Boerne, Helotes, Stone Oak, Alamo Heights, Schertz. Linked from the footer and the About page's service areas. John is still reviewing the local details
@@ -159,7 +159,7 @@ From the MLS Rules (Section 18, September 2024 version) and LERA's data agreemen
 | Consultation scheduling | None (contact form only) | ❌ |
 | CRM-connected contact workflow | Email only | ❌ ⏸ which CRM (Lofty?) |
 | Verified testimonials with links to source | Zillow, linked | ✅ |
-| Tracking (inquiries, bookings, search visibility) | Vercel Analytics and GA4 live; inquiry and alert submissions tracked as GA4 leads; no Search Console yet | 🟡 |
+| Tracking (inquiries, bookings, search visibility) | Vercel Analytics and GA4 live; inquiry and alert submissions tracked as GA4 leads; Search Console verified; bookings not tracked | 🟡 |
 
 ### To confirm before publishing (from John)
 | Item | Status |
