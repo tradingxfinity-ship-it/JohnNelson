@@ -145,7 +145,7 @@ From the MLS Rules (Section 18, September 2024 version) and LERA's data agreemen
 | Portfolio (our decision) | Yes | ✅ |
 | Senior Transitions | `/senior-transitions` | ✅ |
 | Building & Investing | `/building-investing` | ✅ |
-| Client Reviews | Section on Home and About; no page of its own | 🟡 |
+| Client Reviews | `/reviews` page (December 2, 2026): Zillow summary, all recent reviews, testimonial quotes section, and a Share your experience form that emails Irma and John (opt-in to publish). Waiting on the first client quotes | ✅ |
 | Videos & Resources | No page | ⏸ |
 | Rent (on our site, not in the proposal) | Rent page, footer only (John: rentals are low priority) | ✅ |
 
