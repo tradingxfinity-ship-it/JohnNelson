@@ -17,7 +17,6 @@ const PAGES = [
   "/rent",
   "/portfolio",
   "/about",
-  "/reviews",
   "/senior-transitions",
   "/veterans",
   "/land",

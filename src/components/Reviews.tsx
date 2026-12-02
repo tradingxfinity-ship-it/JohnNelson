@@ -1,7 +1,7 @@
 import { site } from "@/content/site";
-import { ArrowLink, Container, Eyebrow, Section } from "./ui";
+import { Container, Eyebrow, Section } from "./ui";
 
-export function Stars({ className = "text-red" }: { className?: string }) {
+function Stars({ className = "text-red" }: { className?: string }) {
   return (
     <span className={`flex gap-0.5 ${className}`} aria-hidden>
       {Array.from({ length: 5 }).map((_, i) => (
@@ -17,13 +17,13 @@ export function Stars({ className = "text-red" }: { className?: string }) {
  * Zillow reviews: a rating summary with reviews by type, beside the most recent
  * reviews (type of help, place, and date). Review text stays on Zillow.
  */
-export function Reviews({ all = false }: { all?: boolean }) {
+export function Reviews() {
   const { rating, reviewCount, profileUrl, breakdown, ratedOn, recentReviews } = site.zillow;
   const reviewsUrl = profileUrl ? `${profileUrl}#reviews` : undefined;
   const max = Math.max(...breakdown.map((b) => b.count));
 
   return (
-    <Section className={all ? "" : "border-t border-line"}>
+    <Section className="border-t border-line">
       <Container className="grid gap-10 lg:grid-cols-[4fr_8fr] lg:gap-12">
         {/* Summary */}
         <div className="rounded-lg bg-blue p-7 text-white sm:p-8">
@@ -84,7 +84,7 @@ export function Reviews({ all = false }: { all?: boolean }) {
           </p>
 
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-            {recentReviews.slice(0, all ? undefined : 6).map((r, i) => (
+            {recentReviews.slice(0, 6).map((r, i) => (
               <li key={i} className="flex flex-col rounded-lg border border-line p-5">
                 <div className="flex items-center justify-between gap-3">
                   <Stars />
@@ -110,11 +110,6 @@ export function Reviews({ all = false }: { all?: boolean }) {
               </li>
             ))}
           </ul>
-          {!all && (
-            <div className="mt-6">
-              <ArrowLink href="/reviews">See all reviews and testimonials</ArrowLink>
-            </div>
-          )}
         </div>
       </Container>
     </Section>
