@@ -31,7 +31,7 @@ export function InquirySection({ defaultType, defaultNotes }: { defaultType?: In
           </p>
           <h2 className="text-3xl font-medium text-white sm:text-4xl">Tell us about your next move.</h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-white/80">
-            Whether you’re buying, selling, or renting, share a few details and Irma and John will follow up
+            Whether you’re buying, selling, or renting, share a few details and John and Irma will follow up
             personally.
           </p>
           <ContactDetails inverse className="mt-10" />

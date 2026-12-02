@@ -1,7 +1,7 @@
 import type { AlbumPhoto } from "./soldAlbums";
 
 /**
- * Portfolio of homes sold by Irma and John, from the team’s Zillow profile map
+ * Portfolio of homes sold by John and Irma, from the team’s Zillow profile map
  * (November 2026). Homes with full albums come first, then newest first. Photos
  * live in /public/images/portfolio/ (cover photos as NN.webp, full albums in a
  * folder per home). Homes are labeled by city and ZIP code, not street address.

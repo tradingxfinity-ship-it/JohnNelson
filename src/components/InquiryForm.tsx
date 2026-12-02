@@ -130,7 +130,7 @@ export function InquiryForm({
             <path d="M4 10.5l4 4 8-9" />
           </svg>
         </span>
-        <h3 className="mt-6 text-2xl font-medium">Thanks for reaching out. Irma and John will be in touch.</h3>
+        <h3 className="mt-6 text-2xl font-medium">Thanks for reaching out. John and Irma will be in touch.</h3>
         <p className="mt-3 leading-relaxed">
           Need to talk sooner? Call{" "}
           <a href={site.contact.phoneHref} className="font-medium text-blue underline underline-offset-4">

@@ -28,12 +28,12 @@ export const SERVICE_PAGES: Record<InquiryType, ServiceCopy> = {
     eyebrow: "Buying",
     headline: "Find a home in San Antonio.",
     intro:
-      "Tell us where you’d like to live, what you want to spend, and when you hope to move. Irma and John will follow up to talk through your search.",
+      "Tell us where you’d like to live, what you want to spend, and when you hope to move. John and Irma will follow up to talk through your search.",
     image: site.images.buy,
     imageAlt: "A San Antonio home for sale",
     steps: [
       { title: "Share what you need", body: "Send your preferred areas, budget range, property type, and timeline." },
-      { title: "Talk it through", body: "Irma and John reach out to understand your plans and answer your questions." },
+      { title: "Talk it through", body: "John and Irma reach out to understand your plans and answer your questions." },
       { title: "Start your search", body: "Get local guidance as you tour homes, compare options, and make an offer." },
     ],
     guide: {
@@ -67,12 +67,12 @@ export const SERVICE_PAGES: Record<InquiryType, ServiceCopy> = {
     eyebrow: "Selling",
     headline: "Sell your home with a local San Antonio team.",
     intro:
-      "Request a home valuation and Irma and John will follow up to talk about your property, what it could sell for, and the timing that works for you.",
+      "Request a home valuation and John and Irma will follow up to talk about your property, what it could sell for, and the timing that works for you.",
     image: site.images.sell,
     imageAlt: "A San Antonio home recently sold",
     steps: [
       { title: "Request a valuation", body: "Share your property address, property type, and when you’re thinking of selling." },
-      { title: "Get a personal follow-up", body: "Irma and John contact you to learn about your home and review its value with you." },
+      { title: "Get a personal follow-up", body: "John and Irma contact you to learn about your home and review its value with you." },
       { title: "Plan your sale", body: "Decide on pricing, preparation, and timing with a team that knows the local market." },
     ],
     guide: {
@@ -92,7 +92,7 @@ export const SERVICE_PAGES: Record<InquiryType, ServiceCopy> = {
       ],
     },
     faqs: [
-      { q: "How do I find out what my San Antonio home is worth?", a: "Send the form on this page. Irma and John will look at recent sales near you and talk with you about condition, updates, and timing before recommending a price." },
+      { q: "How do I find out what my San Antonio home is worth?", a: "Send the form on this page. John and Irma will look at recent sales near you and talk with you about condition, updates, and timing before recommending a price." },
       { q: "Can I sell my house as-is?", a: "Yes. As-is means you don’t plan to make repairs. Buyers can still inspect, and most Texas home sellers still have to complete a seller’s disclosure notice about what they know." },
       { q: "What does it cost to sell a home in Texas?", a: "Common costs include broker compensation, title charges, your share of property taxes, any agreed repairs, and paying off your mortgage. Broker compensation isn’t set by law and is negotiable. We’ll estimate what you’d take home before you list." },
       { q: "How long will it take to sell?", a: "It depends on price, condition, location, and the market. After you accept an offer, a buyer using a loan often needs about 30 to 45 days to close. Cash can be faster." },
@@ -111,7 +111,7 @@ export const SERVICE_PAGES: Record<InquiryType, ServiceCopy> = {
     imageAlt: "A San Antonio rental home",
     steps: [
       { title: "Tell us what you need", body: "Share your preferred areas, monthly budget, property type, and move-in date." },
-      { title: "Narrow your search", body: "Irma and John follow up to help you focus on rentals that match your plans." },
+      { title: "Narrow your search", body: "John and Irma follow up to help you focus on rentals that match your plans." },
       { title: "Move in on time", body: "Get help keeping your search on track for the date you need to move." },
     ],
   },

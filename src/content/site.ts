@@ -17,7 +17,7 @@ export type SiteImage = {
 export const site = {
   name: "Get It Sold Realty",
   shortName: "Get It Sold",
-  team: "Irma and John Nelson",
+  team: "John and Irma Nelson",
   city: "San Antonio",
 
   /**
@@ -224,10 +224,10 @@ export const site = {
       width: 1152,
       height: 864,
     } as SiteImage,
-    /** Portrait of Irma and John beside “Meet the team” on the homepage. */
+    /** Portrait of John and Irma beside “Meet the team” on the homepage. */
     team: {
       src: "/images/irma-john-portrait.jpg",
-      alt: "Irma and John Nelson",
+      alt: "John and Irma Nelson",
       width: 800,
       height: 639,
     } as SiteImage,

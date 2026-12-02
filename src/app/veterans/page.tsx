@@ -27,8 +27,8 @@ export default function VeteransPage() {
           large military community, and we understand that military moves run on someone else’s schedule.
         </p>
         <p>
-          Whether you’re arriving on orders, leaving for your next duty station, or settling down after service, Irma
-          and John will build a plan around your dates.
+          Whether you’re arriving on orders, leaving for your next duty station, or settling down after service, John
+          and Irma will build a plan around your dates.
         </p>
       </TopicHero>
 

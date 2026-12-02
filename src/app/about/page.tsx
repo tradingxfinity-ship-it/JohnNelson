@@ -24,7 +24,7 @@ const principles = [
   },
   {
     title: "Hands-on, start to finish",
-    body: "You work with Irma and John directly, from the first conversation to moving day.",
+    body: "You work with John and Irma directly, from the first conversation to moving day.",
   },
   {
     title: "19 years in San Antonio",
@@ -92,7 +92,7 @@ export default function AboutPage() {
             </p>
             <p className="mt-4 max-w-xl text-lg font-medium text-blue">Our philosophy is simple: your goals come first.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href={CONTACT_HREF}>Talk to Irma and John</ButtonLink>
+              <ButtonLink href={CONTACT_HREF}>Talk to John and Irma</ButtonLink>
               <ButtonLink href="/portfolio" variant="secondary">
                 See homes we’ve sold
               </ButtonLink>
@@ -108,9 +108,9 @@ export default function AboutPage() {
           </div>
           <Photo
             image={site.images.team}
-            fallbackAlt="Irma and John Nelson"
+            fallbackAlt="John and Irma Nelson"
             shape="archRight"
-            caption="Irma and John Nelson"
+            caption="John and Irma Nelson"
             priority
             sizes="(min-width: 1248px) 520px, (min-width: 1024px) 42vw, 100vw"
             className="aspect-[5/4] w-full"
@@ -194,12 +194,12 @@ export default function AboutPage() {
               What working with us looks like.
             </h2>
             <p className="mt-5 max-w-sm leading-relaxed text-white/80">
-              You work with Irma and John themselves, with honest answers and thoughtful guidance from the first
+              You work with John and Irma themselves, with honest answers and thoughtful guidance from the first
               conversation to closing.
             </p>
             <div className="mt-8 lg:mt-auto lg:pt-10">
               <ButtonLink href={CONTACT_HREF} variant="inverse" className="w-full sm:w-auto">
-                Talk to Irma and John
+                Talk to John and Irma
               </ButtonLink>
             </div>
           </div>
@@ -309,7 +309,7 @@ export default function AboutPage() {
             <Eyebrow>Where we work</Eyebrow>
             <h2 className="text-[1.75rem] font-medium leading-tight sm:text-4xl">San Antonio and the Hill Country.</h2>
             <p className="mt-4 leading-relaxed">
-              From city neighborhoods to lake and Hill Country homes, Irma and John help clients across the region.
+              From city neighborhoods to lake and Hill Country homes, John and Irma help clients across the region.
             </p>
 
             <dl className="mt-8 grid grid-cols-3 gap-2 sm:gap-3">
@@ -389,7 +389,7 @@ export default function AboutPage() {
             </p>
           </div>
           <ButtonLink href={CONTACT_HREF} variant="inverse" className="w-full sm:w-auto">
-            Talk to Irma and John
+            Talk to John and Irma
           </ButtonLink>
         </Container>
       </section>

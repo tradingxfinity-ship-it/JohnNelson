@@ -15,7 +15,7 @@ import { CONTACT_HREF, site } from "@/content/site";
 export const metadata: Metadata = {
   title: { absolute: `San Antonio Real Estate Agents | ${site.name}` },
   description:
-    "The Nelson Team at Get It Sold Realty: Irma and John Nelson help San Antonio families buy, sell, build, invest, and move through life's transitions with confidence.",
+    "The Nelson Team at Get It Sold Realty: John and Irma Nelson help San Antonio families buy, sell, build, invest, and move through life's transitions with confidence.",
   alternates: { canonical: "/" },
 };
 
@@ -30,7 +30,7 @@ const differentiators = [
   },
   {
     title: "A husband-and-wife team",
-    body: "You work with Irma and John directly, with personal attention from the first call to closing.",
+    body: "You work with John and Irma directly, with personal attention from the first call to closing.",
   },
   {
     title: "Help through life’s transitions",
@@ -128,14 +128,14 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* Meet Irma and John */}
+      {/* Meet John and Irma */}
       <Section>
         <Container className="grid items-center gap-12 lg:grid-cols-[5fr_6fr] lg:gap-20">
           <Photo
             image={site.images.team}
             fallbackAlt=""
             shape="archRight"
-            caption="Irma and John Nelson"
+            caption="John and Irma Nelson"
             sizes="(min-width: 1248px) 560px, (min-width: 1024px) 45vw, 100vw"
             className="aspect-[5/4] w-full lg:order-last"
           />
@@ -150,7 +150,7 @@ export default function Home() {
               experience. Our philosophy is simple: your goals come first.
             </p>
             <ArrowLink href="/about" className="mt-8">
-              Meet Irma and John
+              Meet John and Irma
             </ArrowLink>
           </div>
         </Container>
@@ -238,7 +238,7 @@ export default function Home() {
             </h2>
             <p className="mt-4 leading-relaxed">
               Get It Sold Realty is veteran-owned: John is a United States Marine Corps veteran. San Antonio is home to
-              a large military community, and Irma and John help service members, veterans, and their families buy,
+              a large military community, and John and Irma help service members, veterans, and their families buy,
               sell, or rent with a clear plan for the move ahead.
             </p>
             <ul className="mt-6 divide-y divide-line border-y border-line">

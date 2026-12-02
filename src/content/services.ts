@@ -74,7 +74,7 @@ export const seniorTransitions = {
     },
     {
       title: "Move at your pace",
-      body: "A plan built around your schedule, with Irma and John handling the details and keeping everyone updated.",
+      body: "A plan built around your schedule, with John and Irma handling the details and keeping everyone updated.",
     },
   ] satisfies Topic[],
 };
@@ -135,7 +135,7 @@ export const veterans = {
     },
     {
       title: "Selling when you get orders",
-      body: "Pricing, preparing, and timing a sale around a departure date, with Irma and John handling showings while you’re busy with the move.",
+      body: "Pricing, preparing, and timing a sale around a departure date, with John and Irma handling showings while you’re busy with the move.",
     },
     {
       title: "Keeping your home as a rental",

@@ -1,5 +1,5 @@
 /**
- * The email Irma and John receive for each website inquiry. Built with tables
+ * The email John and Irma receive for each website inquiry. Built with tables
  * and inline styles, since many email apps ignore stylesheets. No imports, so
  * a preview can be rendered outside Next (see README).
  */

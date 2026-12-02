@@ -8,7 +8,7 @@ import { buttonStyles } from "./ui";
 const inputClass =
   "block h-12 w-full rounded-md border border-line bg-white px-3.5 text-base text-blue placeholder:text-slate/60 focus:border-blue focus:outline-none aria-[invalid=true]:border-error";
 
-/** Lets a visitor ask for email alerts for the current search. Each request reaches Irma and John as a lead. */
+/** Lets a visitor ask for email alerts for the current search. Each request reaches John and Irma as a lead. */
 export function SaveSearch({ summary, place }: { summary: string; place?: string }) {
   const uid = useId();
   const [open, setOpen] = useState(false);
@@ -48,7 +48,7 @@ export function SaveSearch({ summary, place }: { summary: string; place?: string
       <div role="status" className="mt-10 rounded-lg bg-blue p-6 text-white sm:p-8">
         <p className="text-xl font-medium text-white">You’re all set.</p>
         <p className="mt-2 text-white/80">
-          Irma and John have your search and will send you new listings that match. Questions? Call{" "}
+          John and Irma have your search and will send you new listings that match. Questions? Call{" "}
           <a href={site.contact.phoneHref} className="font-medium text-white underline underline-offset-4">
             {site.contact.phoneDisplay}
           </a>
@@ -112,7 +112,7 @@ export function SaveSearch({ summary, place }: { summary: string; place?: string
             <button type="submit" disabled={status === "sending"} className={`${buttonStyles.primary} disabled:opacity-60`}>
               {status === "sending" ? "Sending…" : "Send me alerts"}
             </button>
-            <p className="text-sm">Irma and John will email you matching homes. No spam, and you can stop anytime.</p>
+            <p className="text-sm">John and Irma will email you matching homes. No spam, and you can stop anytime.</p>
           </div>
           {status === "error" && (
             <p role="alert" className="text-sm text-error sm:col-span-3">

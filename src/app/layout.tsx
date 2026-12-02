@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description:
-    "Buy, sell, or rent in San Antonio with Irma and John Nelson of Get It Sold Realty. 19 years of local experience, 290+ homes sold.",
+    "Buy, sell, or rent in San Antonio with John and Irma Nelson of Get It Sold Realty. 19 years of local experience, 290+ homes sold.",
   openGraph: { siteName: site.name, locale: "en_US", type: "website" },
   twitter: { card: "summary_large_image" },
 };

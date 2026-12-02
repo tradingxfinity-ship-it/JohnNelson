@@ -7,7 +7,7 @@ import { CONTACT_HREF } from "@/content/site";
 export const metadata: Metadata = {
   title: "Homes Sold in San Antonio & Canyon Lake",
   description:
-    "Browse homes Irma and John Nelson have sold across San Antonio, Canyon Lake, Schertz, New Braunfels, and the Hill Country.",
+    "Browse homes John and Irma Nelson have sold across San Antonio, Canyon Lake, Schertz, New Braunfels, and the Hill Country.",
   alternates: { canonical: "/portfolio" },
 };
 
@@ -27,7 +27,7 @@ export default function PortfolioPage() {
           <div className="max-w-xl">
             <h2 className="text-3xl font-medium sm:text-4xl">Thinking about selling?</h2>
             <p className="mt-4 text-lg leading-relaxed">
-              Find out what your home could sell for. Irma and John will follow up personally.
+              Find out what your home could sell for. John and Irma will follow up personally.
             </p>
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">

@@ -79,7 +79,7 @@ export function Reviews() {
           <Eyebrow>Client reviews</Eyebrow>
           <h2 className="text-[1.75rem] font-medium leading-tight sm:text-4xl">What clients say on Zillow.</h2>
           <p className="mt-4 max-w-xl leading-relaxed">
-            Every one of Irma and John’s {reviewCount} Zillow reviews is five stars, from sellers, buyers, and renters
+            Every one of John and Irma’s {reviewCount} Zillow reviews is five stars, from sellers, buyers, and renters
             across the San Antonio area.
           </p>
 

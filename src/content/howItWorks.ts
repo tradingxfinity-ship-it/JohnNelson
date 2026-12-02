@@ -51,7 +51,7 @@ export const HOW_IT_WORKS: Partial<Record<"buy" | "sell" | "rent" | "search", Ho
   buy: {
     label: "How buying works",
     introTitle: "Buying a home, step by step.",
-    introBody: "One tip before you start, then five steps from your first conversation to the keys in your hand, with Irma and John beside you the whole way.",
+    introBody: "One tip before you start, then five steps from your first conversation to the keys in your hand, with John and Irma beside you the whole way.",
     steps: [
       {
         kind: "tip",
@@ -101,7 +101,7 @@ export const HOW_IT_WORKS: Partial<Record<"buy" | "sell" | "rent" | "search", Ho
   sell: {
     label: "How selling works",
     introTitle: "Selling your home, step by step.",
-    introBody: "One tip before you start, then six steps from pricing to closing, with Irma and John handling the details.",
+    introBody: "One tip before you start, then six steps from pricing to closing, with John and Irma handling the details.",
     steps: [
       {
         kind: "tip",
@@ -198,7 +198,7 @@ export const HOW_IT_WORKS: Partial<Record<"buy" | "sell" | "rent" | "search", Ho
       },
     ],
     finaleTitle: "Ready to find your rental?",
-    finaleBody: "Tell us what you need and Irma and John will help you find the right place.",
+    finaleBody: "Tell us what you need and John and Irma will help you find the right place.",
     actions: [
       { label: "Tell us what you need", href: "#contact" },
       { label: "Search homes", href: "/homes" },
@@ -212,14 +212,14 @@ export const HOW_IT_WORKS: Partial<Record<"buy" | "sell" | "rent" | "search", Ho
       {
         kind: "tip",
         title: "We’ll watch for you",
-        body: "Tell us what you’re looking for and Irma and John will let you know when matching homes come up, so you don’t have to keep checking.",
+        body: "Tell us what you’re looking for and John and Irma will let you know when matching homes come up, so you don’t have to keep checking.",
         tip: "Some homes sell fast. A heads-up from us can make the difference.",
         icon: "alerts",
       },
       {
         title: "Search & filter",
         body: "Search by city or ZIP code, then narrow by price, bedrooms, bathrooms, and type.",
-        tip: "Homes listed by Irma and John are marked “Our listing.”",
+        tip: "Homes listed by John and Irma are marked “Our listing.”",
         icon: "search",
       },
       {
@@ -230,7 +230,7 @@ export const HOW_IT_WORKS: Partial<Record<"buy" | "sell" | "rent" | "search", Ho
       },
       {
         title: "Ask about it",
-        body: "Press “Ask about this home” and your message goes straight to Irma and John, with the home already noted.",
+        body: "Press “Ask about this home” and your message goes straight to John and Irma, with the home already noted.",
         tip: "Ask about HOA fees, taxes, and how long it’s been on the market.",
         icon: "ask",
       },

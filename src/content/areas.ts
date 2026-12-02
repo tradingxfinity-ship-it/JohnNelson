@@ -3,7 +3,7 @@ import type { Topic } from "./services";
 import type { SiteImage } from "./site";
 
 /**
- * Pages for the areas Irma and John work in, at /areas/<slug>.
+ * Pages for the areas John and Irma work in, at /areas/<slug>.
  *
  * `published: false` keeps a page out of Google, the sitemap, and the site's
  * links, so John and Irma can review it at its address first. Change it to
@@ -41,12 +41,12 @@ export const areas: Area[] = [
     published: true,
     title: "Canyon Lake Homes & Land",
     description:
-      "Buying or selling a home, lot, or land at Canyon Lake, Texas? Irma and John Nelson have sold homes and land around the lake and know what to check before you buy.",
+      "Buying or selling a home, lot, or land at Canyon Lake, Texas? John and Irma Nelson have sold homes and land around the lake and know what to check before you buy.",
     headline: "Canyon Lake homes and land.",
     intro: [
-      "Canyon Lake is one of the areas where Irma and John have sold the most. Whether you’re buying a lake house, choosing a lot to build on, or selling a place you’ve owned for years, you’ll work with people who know the questions to ask here.",
+      "Canyon Lake is one of the areas where John and Irma have sold the most. Whether you’re buying a lake house, choosing a lot to build on, or selling a place you’ve owned for years, you’ll work with people who know the questions to ask here.",
     ],
-    image: { src: "/images/portfolio/23.webp", alt: "Home in Canyon Lake sold by Irma and John Nelson", width: 1152, height: 864 },
+    image: { src: "/images/portfolio/23.webp", alt: "Home in Canyon Lake sold by John and Irma Nelson", width: 1152, height: 864 },
     caption: "Sold in Canyon Lake",
     about: {
       headline: "About the area",
@@ -80,10 +80,10 @@ export const areas: Area[] = [
     published: true,
     title: "Boerne Homes, Land & Acreage",
     description:
-      "Buy or sell a home, lot, or acreage in Boerne and Kendall County, Texas with Irma and John Nelson of Get It Sold Realty. What to check before you buy.",
+      "Buy or sell a home, lot, or acreage in Boerne and Kendall County, Texas with John and Irma Nelson of Get It Sold Realty. What to check before you buy.",
     headline: "Boerne homes, land, and acreage.",
     intro: [
-      "Boerne offers in-town homes, newer subdivisions, and Hill Country acreage. Irma and John help you compare them, and look closely at what each property would take to own, build on, or sell.",
+      "Boerne offers in-town homes, newer subdivisions, and Hill Country acreage. John and Irma help you compare them, and look closely at what each property would take to own, build on, or sell.",
     ],
     image: { src: "/images/ranch-home-front-porch.webp", alt: "Ranch-style home with a covered front porch", width: 1536, height: 1080 },
     about: {
@@ -118,12 +118,12 @@ export const areas: Area[] = [
     published: true,
     title: "Helotes Homes for Sale & Selling Help",
     description:
-      "Buy or sell a home in Helotes, Texas with Irma and John Nelson of Get It Sold Realty. Local property details to check, and a direct line to the team.",
+      "Buy or sell a home in Helotes, Texas with John and Irma Nelson of Get It Sold Realty. Local property details to check, and a direct line to the team.",
     headline: "Buy or sell in Helotes.",
     intro: [
-      "Helotes sits where northwest San Antonio meets the Hill Country, with homes that range from established subdivisions to larger lots. Irma and John help you understand each property before you buy, and price yours with care when you sell.",
+      "Helotes sits where northwest San Antonio meets the Hill Country, with homes that range from established subdivisions to larger lots. John and Irma help you understand each property before you buy, and price yours with care when you sell.",
     ],
-    image: { src: "/images/portfolio/54.webp", alt: "Home in Helotes sold by Irma and John Nelson", width: 1152, height: 864 },
+    image: { src: "/images/portfolio/54.webp", alt: "Home in Helotes sold by John and Irma Nelson", width: 1152, height: 864 },
     caption: "Sold in Helotes",
     about: {
       headline: "About the area",
@@ -157,12 +157,12 @@ export const areas: Area[] = [
     published: true,
     title: "Stone Oak Homes, San Antonio",
     description:
-      "Buy or sell a home in Stone Oak and far north San Antonio with Irma and John Nelson of Get It Sold Realty. HOA, condition, and pricing help from a local team.",
+      "Buy or sell a home in Stone Oak and far north San Antonio with John and Irma Nelson of Get It Sold Realty. HOA, condition, and pricing help from a local team.",
     headline: "Buy or sell in Stone Oak.",
     intro: [
-      "Stone Oak is made up of many separate neighborhoods, each with its own homes, age, and HOA. Irma and John help you compare them street by street, whether you’re buying or getting ready to sell.",
+      "Stone Oak is made up of many separate neighborhoods, each with its own homes, age, and HOA. John and Irma help you compare them street by street, whether you’re buying or getting ready to sell.",
     ],
-    image: { src: "/images/portfolio/29.webp", alt: "Home in far north San Antonio sold by Irma and John Nelson", width: 1152, height: 864 },
+    image: { src: "/images/portfolio/29.webp", alt: "Home in far north San Antonio sold by John and Irma Nelson", width: 1152, height: 864 },
     caption: "Sold in 78258",
     about: {
       headline: "About the area",
@@ -196,7 +196,7 @@ export const areas: Area[] = [
     published: true,
     title: "Alamo Heights Homes",
     description:
-      "Buy or sell a home in Alamo Heights, Texas with Irma and John Nelson of Get It Sold Realty, with a builder’s eye on older homes, remodels, and condition.",
+      "Buy or sell a home in Alamo Heights, Texas with John and Irma Nelson of Get It Sold Realty, with a builder’s eye on older homes, remodels, and condition.",
     headline: "Buy or sell in Alamo Heights.",
     intro: [
       "Older homes have character, and they also have history behind the walls. John’s building and remodeling background is a real help in Alamo Heights, where an addition, a renovation, or a rebuild may be part of the decision.",
@@ -237,9 +237,9 @@ export const areas: Area[] = [
       "Buy or sell a home in Schertz, Texas, near Joint Base San Antonio-Randolph, with veteran-owned Get It Sold Realty. PCS timelines, VA loans, and local help.",
     headline: "Buy or sell in Schertz.",
     intro: [
-      "Schertz is next door to Randolph, on the northeast side of the San Antonio area. Irma and John run a veteran-owned team, so report dates, VA loans, and selling on orders are familiar ground.",
+      "Schertz is next door to Randolph, on the northeast side of the San Antonio area. John and Irma run a veteran-owned team, so report dates, VA loans, and selling on orders are familiar ground.",
     ],
-    image: { src: "/images/portfolio/08.webp", alt: "Home in Schertz sold by Irma and John Nelson", width: 1152, height: 864 },
+    image: { src: "/images/portfolio/08.webp", alt: "Home in Schertz sold by John and Irma Nelson", width: 1152, height: 864 },
     caption: "Sold in Schertz",
     about: {
       headline: "About the area",

@@ -10,7 +10,7 @@ export const runtime = "nodejs";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** "Email me new listings": sends the request to Irma and John, who set up the alerts. */
+/** "Email me new listings": sends the request to John and Irma, who set up the alerts. */
 export async function POST(req: NextRequest) {
   const raw = await req.text();
   if (raw.length > MAX_BODY_BYTES) return NextResponse.json({ ok: false, message: "That request is too large." }, { status: 413 });

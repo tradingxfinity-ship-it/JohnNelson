@@ -102,7 +102,7 @@ export default async function PostPage({ params }: Props) {
             <aside className="mt-14 rounded-lg bg-blue p-7 text-white sm:p-9">
               <h2 className="text-2xl font-medium text-white">Have a question about your situation?</h2>
               <p className="mt-3 leading-relaxed text-white/80">
-                Irma and John are happy to talk it through, with no pressure. Call{" "}
+                John and Irma are happy to talk it through, with no pressure. Call{" "}
                 <a href={site.contact.phoneHref} className="font-medium text-white underline underline-offset-4">
                   {site.contact.phoneDisplay}
                 </a>{" "}

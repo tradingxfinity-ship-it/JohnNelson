@@ -13,7 +13,7 @@ export function Footer() {
           <div>
             <Logo inverse />
             <p className="mt-5 max-w-xs text-[15px] leading-relaxed">
-              Irma and John Nelson help people buy, sell, and rent homes across San Antonio.
+              John and Irma Nelson help people buy, sell, and rent homes across San Antonio.
             </p>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
               {site.brokerage.team} · {site.brokerage.name}

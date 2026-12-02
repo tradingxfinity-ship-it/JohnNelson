@@ -27,7 +27,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const filtered = Object.keys(await searchParams).length > 0;
   return {
     title: `${place.name}, TX Homes for Sale`,
-    description: `Browse homes, land, and rentals for sale in ${place.name}, Texas, and ask Irma and John Nelson of Get It Sold Realty about any of them.`,
+    description: `Browse homes, land, and rentals for sale in ${place.name}, Texas, and ask John and Irma Nelson of Get It Sold Realty about any of them.`,
     alternates: { canonical: `/homes-for-sale/${place.slug}` },
     // Until the MLS feed is live these pages only hold the team's own few listings, so keep them out of Google.
     // Filtered versions always stay out, so Google indexes one page per area.
@@ -69,7 +69,7 @@ export default async function PlacePage({ params, searchParams }: Props) {
         <Eyebrow>Homes for sale</Eyebrow>
         <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl">{place.name} homes for sale.</h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed">
-          Homes, land, and rentals in and around {place.name}. Ask Irma and John about any home you see, including other
+          Homes, land, and rentals in and around {place.name}. Ask John and Irma about any home you see, including other
           agents’ listings.
         </p>
         {guide?.published && (

@@ -110,7 +110,7 @@ export function HeroCarousel() {
     <div
       role="region"
       aria-roledescription="carousel"
-      aria-label="Homes sold by Irma and John"
+      aria-label="Homes sold by John and Irma"
       className="mt-12 lg:mt-16"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}

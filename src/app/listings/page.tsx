@@ -22,7 +22,7 @@ export default async function ListingsPage() {
             <Eyebrow>Homes for sale</Eyebrow>
             <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl">Our listings.</h1>
             <p className="mt-5 text-lg leading-relaxed">
-              Homes and land Irma and John are selling right now.
+              Homes and land John and Irma are selling right now.
               {results.source === "site" && ` Prices and availability as of ${site.listingsAsOf}.`}
             </p>
           </div>

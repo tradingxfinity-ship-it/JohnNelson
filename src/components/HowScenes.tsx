@@ -1020,7 +1020,7 @@ function MoveIn({ motion }: SceneProps) {
 /* Search scenes                                                       */
 /* ================================================================== */
 
-/** Tip: messages from Irma and John about new matching homes arrive on a phone. */
+/** Tip: messages from John and Irma about new matching homes arrive on a phone. */
 function Alerts() {
   const notes = [
     { who: "Irma", text: "2 new homes in Stone Oak", y: 64, t: 0.8 },
@@ -1182,7 +1182,7 @@ function ListingScene() {
   );
 }
 
-/** 3. The cursor clicks "Ask about this home", the message goes to Irma and John, and they reply. */
+/** 3. The cursor clicks "Ask about this home", the message goes to John and Irma, and they reply. */
 function Ask() {
   return (
     <>
@@ -1212,7 +1212,7 @@ function Ask() {
         <rect x="150" y="150" width="30" height="20" rx="4" fill={B2} />
         <path d="M150 152l15 10 15-10" stroke="white" strokeWidth="1.6" />
       </g>
-      {/* Irma and John */}
+      {/* John and Irma */}
       <g className="hiw-slide-r" style={d(0.3)}>
         <rect x="170" y="30" width="138" height="160" rx="12" fill={B5} stroke={B4} strokeWidth="2" />
         <circle cx="194" cy="56" r="12" fill={B2} />
@@ -1224,7 +1224,7 @@ function Ask() {
           J
         </text>
         <text x="232" y="54" fill={B} fontSize="8" fontWeight="800">
-          Irma &amp; John
+          John &amp; Irma
         </text>
         <text x="232" y="64" fill={B3} fontSize="6.5">
           Get It Sold Realty

@@ -22,7 +22,7 @@ export function SalesMap() {
           <Eyebrow>Sales map</Eyebrow>
           <h2 className="text-3xl font-medium leading-tight sm:text-4xl">Homes we’ve sold across the area.</h2>
           <p className="mt-5 text-lg leading-relaxed">
-            Zillow shows {totalSold} sales for Irma and John, from San Antonio neighborhoods to the Hill Country. This
+            Zillow shows {totalSold} sales for John and Irma, from San Antonio neighborhoods to the Hill Country. This
             map shows {soldShown} recent sales and the team’s current listings.
           </p>
           <ul className="mt-8 space-y-3 border-t border-line pt-6 text-[15px]">

@@ -8,7 +8,7 @@ import { areas, publishedAreas } from "@/content/areas";
 export const metadata: Metadata = {
   title: "Areas We Serve near San Antonio",
   description:
-    "San Antonio, Hill Country, and Canyon Lake areas where Irma and John Nelson of Get It Sold Realty help people buy and sell homes and land.",
+    "San Antonio, Hill Country, and Canyon Lake areas where John and Irma Nelson of Get It Sold Realty help people buy and sell homes and land.",
   alternates: { canonical: "/areas" },
   ...(publishedAreas.length ? {} : { robots: { index: false, follow: false } }),
 };
@@ -27,7 +27,7 @@ export default function AreasPage() {
               San Antonio, the Hill Country, and Canyon Lake.
             </h1>
             <p className="mt-5 text-lg leading-relaxed">
-              Every area has its own rules, costs, and things to check. Choose one to see what Irma and John look at
+              Every area has its own rules, costs, and things to check. Choose one to see what John and Irma look at
               before you buy or sell there.
             </p>
           </div>

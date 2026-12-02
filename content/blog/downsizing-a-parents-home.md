@@ -41,4 +41,4 @@ Depending on your situation, it may help to talk with an elder law attorney, a f
 
 ## We're here to help
 
-Irma and John have helped many families through moves like this. If you're starting to think about a parent's next chapter, [tell us about your situation](/#contact) or read more about [how we help with life transitions](/senior-transitions).
+John and Irma have helped many families through moves like this. If you're starting to think about a parent's next chapter, [tell us about your situation](/#contact) or read more about [how we help with life transitions](/senior-transitions).

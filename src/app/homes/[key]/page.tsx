@@ -84,7 +84,7 @@ export default async function ListingPage({ params }: Props) {
 
             <aside className="h-fit rounded-lg border border-line p-6 lg:sticky lg:top-28">
               <h2 className="text-lg font-medium">Interested in this home?</h2>
-              <p className="mt-2 text-[15px]">Irma and John can answer questions and set up a showing.</p>
+              <p className="mt-2 text-[15px]">John and Irma can answer questions and set up a showing.</p>
               <ButtonLink href="#contact" className="mt-5 w-full">
                 Ask about this home
               </ButtonLink>
