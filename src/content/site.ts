@@ -36,7 +36,7 @@ export const site = {
   stats: [
     { value: "290+", label: "homes sold" },
     { value: "$100M+", label: "in real estate sales" },
-    { value: "19", label: "years of experience" },
+    { value: "40+", label: "years of combined experience" },
   ],
 
   zillow: {

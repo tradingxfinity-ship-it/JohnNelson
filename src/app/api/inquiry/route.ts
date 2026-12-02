@@ -44,7 +44,11 @@ export async function POST(req: NextRequest) {
     name: values.fullName,
     email: values.email,
     phone: values.phone,
-    details: SERVICE_FIELDS[type].map((f) => [f.label, values[f.name] ?? ""]),
+    details: [
+      // Flag Spanish speakers first, so Irma can follow up
+      ...(values.language && values.language !== "English" ? [["Preferred language", "Spanish (Irma to follow up)"] as [string, string]] : []),
+      ...SERVICE_FIELDS[type].map((f) => [f.label, values[f.name] ?? ""] as [string, string]),
+    ],
     notes: values.notes,
     submittedAt: new Date().toLocaleString("en-US", { timeZone: "America/Chicago", dateStyle: "medium", timeStyle: "short" }),
     siteUrl: SITE_URL,

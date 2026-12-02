@@ -72,7 +72,9 @@ export function Footer() {
                   ))}
                 </address>
               </li>
-              <li>We speak {site.languages.join(" and ")}.</li>
+              <li>
+                <span lang="es">Se habla español.</span> Irma serves clients in English and Spanish.
+              </li>
             </ul>
           </div>
         </div>

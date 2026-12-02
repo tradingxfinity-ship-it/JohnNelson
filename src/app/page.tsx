@@ -142,13 +142,14 @@ export default function Home() {
           <div>
             <Eyebrow>Meet the Nelson Team</Eyebrow>
             <h2 className="text-3xl font-medium leading-tight sm:text-[2.75rem]">
-              Real estate is about more than property. It’s about people.
+              Two professionals. 40+ years of experience. One commitment to you.
             </h2>
             <p className="mt-6 text-lg leading-relaxed">
-              We’re John and Irma Nelson, a husband-and-wife real estate team serving San Antonio and the surrounding
-              communities. We’ve built our approach around personal relationships, honest guidance, and practical
-              experience. Our philosophy is simple: your goals come first.
+              We’re John and Irma Nelson, a husband-and-wife real estate team serving San Antonio and the Hill Country.
+              John brings a broker’s, builder’s, and investor’s eye for protecting your investment. Irma brings 20 years of
+              finding the right homes, guiding first-time buyers, and staging homes to sell, in English or Spanish.
             </p>
+            <p className="mt-4 leading-relaxed">Our philosophy is simple: real estate is about people, not just properties.</p>
             <ArrowLink href="/about" className="mt-8">
               Meet John and Irma
             </ArrowLink>

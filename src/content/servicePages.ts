@@ -59,7 +59,7 @@ export const SERVICE_PAGES: Record<InquiryType, ServiceCopy> = {
       { q: "How long does it take to buy a home?", a: "Finding the right home can take days or months. Once your offer is accepted, a financed purchase often takes about 30 to 45 days to close, depending on the lender, title work, and appraisal." },
       { q: "What is the option period in Texas?", a: "It’s a negotiated number of days, usually paid for with an option fee, when the buyer can end the contract for any reason. It’s the time to inspect the home and negotiate repairs." },
       { q: "Can I get a homestead exemption?", a: "If the home is your main residence, you can apply with the county appraisal district after you buy. It lowers the taxable value of your home. You never need to pay a company to apply for you." },
-      { q: "Can you help me in Spanish?", a: "Yes. We speak English and Spanish." },
+      { q: "Can you help me in Spanish?", a: "Yes. Irma is bilingual and can guide you through the whole process in Spanish. Se habla español." },
     ],
   },
   sell: {

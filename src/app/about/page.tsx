@@ -27,12 +27,77 @@ const principles = [
     body: "You work with John and Irma directly, from the first conversation to moving day.",
   },
   {
-    title: "19 years in San Antonio",
+    title: "40+ years combined experience",
     body: "Local knowledge of neighborhoods across San Antonio, Canyon Lake, and the Hill Country.",
   },
   {
     title: "One team for every move",
     body: "Buying, selling, or renting, plus property management and notary services.",
+  },
+];
+
+/** From John's notes on Irma (December 2026) */
+const IRMA_YEARS = "20";
+const TEAM_YEARS = "40+";
+
+const IRMA_STRENGTHS = [
+  {
+    title: "A hands-on home search",
+    body: "Irma checks the market several times a day for new listings, price drops, and new opportunities, instead of relying only on automated alerts. The goal isn’t just a house, but the right home for your needs, lifestyle, and budget.",
+  },
+  {
+    title: "First-time buyers",
+    body: "Buying a first home can feel overwhelming. Irma connects buyers early with trusted lenders who can explain loan options, what it takes to qualify, and down payment assistance programs, so you understand what you can afford and feel ready.",
+  },
+  {
+    title: "Sellers: presentation that sells",
+    body: "Good marketing starts with how a home looks. Irma uses traditional and virtual staging to show off a home’s best features and help buyers picture themselves living there, then prices and markets it to compete.",
+  },
+  {
+    title: "From contract to closing",
+    body: "Irma works with inspectors, lenders, and title companies to keep everyone talking and the deal moving. As an active loan signing agent, she knows closing documents and procedures well, which helps her spot problems early.",
+  },
+];
+
+const IRMA_GLANCE = [
+  "Buyer and seller representation",
+  "First-time homebuyer guidance",
+  "Bilingual: English and Spanish",
+  "Daily, hands-on property searches",
+  "Trusted lender relationships",
+  "Down payment assistance referrals",
+  "Traditional and virtual home staging",
+  "Home marketing",
+  "Inspection and transaction coordination",
+  "Active loan signing agent",
+];
+
+const TEAM_SKILLS = [
+  {
+    name: "Irma",
+    focus: "Finding opportunities",
+    skills: [
+      "Property discovery",
+      "Buyer education",
+      "Financing connections",
+      "Home presentation",
+      "Bilingual service",
+      "Transaction coordination",
+      "Client relationships",
+    ],
+  },
+  {
+    name: "John",
+    focus: "Protecting your investment",
+    skills: [
+      "Broker expertise",
+      "Construction knowledge",
+      "Property evaluation",
+      "Contract negotiation",
+      "Investment analysis",
+      "Remodeling experience",
+      "Problem-solving",
+    ],
   },
 ];
 
@@ -152,6 +217,7 @@ export default function AboutPage() {
           <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line lg:grid-cols-2">
             <article className="bg-white p-7 sm:p-10">
               <p className="text-sm font-medium text-red">John Nelson</p>
+              <p className="mt-1 text-[13px]">Broker/Owner · U.S. Marine Corps veteran · Homebuilder</p>
               <h3 className="mt-3 text-2xl font-medium">Experience beyond the real estate contract</h3>
               <p className="mt-4 leading-relaxed">
                 John is the broker/owner of Get It Sold Realty, a United States Marine Corps veteran, and an experienced
@@ -167,17 +233,106 @@ export default function AboutPage() {
             </article>
             <article className="bg-white p-7 sm:p-10">
               <p className="text-sm font-medium text-red">Irma Nelson</p>
-              <h3 className="mt-3 text-2xl font-medium">A personal touch that makes a difference</h3>
+              <p className="mt-1 text-[13px]">Real Estate Agent · Buyer &amp; Seller Specialist · English &amp; Spanish</p>
+              <h3 className="mt-3 text-2xl font-medium">Finding the right home, not just a house</h3>
               <p className="mt-4 leading-relaxed">
-                Irma brings a relationship-focused approach built on personal attention and clear communication, helping
-                clients feel comfortable throughout buying or selling.
+                Irma has {IRMA_YEARS} years of experience representing buyers and sellers across San Antonio and the Texas
+                Hill Country. She specializes in hands-on property searches, guiding first-time buyers, home staging, and
+                keeping every step of a sale on track.
               </p>
               <p className="mt-4 leading-relaxed">
-                Every client’s needs are different. Some are buying their first home; others are selling one they’ve
-                owned for decades. Some are relocating, downsizing, investing, or helping aging parents with difficult
-                decisions. Whatever brings you here, you deserve honest answers and a team that listens.
+                She works with clients in English and Spanish, and she’s known for quick answers and regular updates, so
+                you’re never left wondering what happens next.
               </p>
+              <ArrowLink href="#irma" className="mt-6">
+                More about Irma
+              </ArrowLink>
             </article>
+          </div>
+        </Container>
+      </Section>
+
+      {/* Irma in depth */}
+      <Section id="irma" className="border-t border-line">
+        <Container className="grid gap-12 lg:grid-cols-[7fr_5fr] lg:gap-16">
+          <div>
+            <Eyebrow>Meet Irma</Eyebrow>
+            <h2 className="text-[1.75rem] font-medium leading-tight sm:text-4xl">
+              Finding the right home. Creating opportunities.
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed">
+              Irma Nelson has spent {IRMA_YEARS} years helping people buy and sell homes in San Antonio and the Hill
+              Country, whether that’s a first home, a next home, downsizing for retirement, or selling a property they’ve
+              owned for years. She’s an experienced agent in her own right, with her own expertise and professional
+              relationships.
+            </p>
+            <div className="mt-10 grid gap-8 sm:grid-cols-2">
+              {IRMA_STRENGTHS.map((s) => (
+                <div key={s.title}>
+                  <h3 className="text-lg font-medium">{s.title}</h3>
+                  <p className="mt-2 leading-relaxed">{s.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <aside aria-labelledby="irma-glance" className="self-start rounded-lg bg-cloud p-7 sm:p-8">
+            <h3 id="irma-glance" className="text-sm font-medium text-red">
+              Irma at a glance
+            </h3>
+            <dl className="mt-5 grid grid-cols-2 gap-4">
+              <div className="flex flex-col-reverse justify-end rounded-md bg-blue px-4 py-4 text-white">
+                <dt className="mt-1.5 text-[13px] text-white/75">years in real estate</dt>
+                <dd className="text-3xl font-medium leading-none tracking-[-0.03em]">{IRMA_YEARS}</dd>
+              </div>
+              <div className="flex flex-col-reverse justify-end rounded-md bg-blue px-4 py-4 text-white">
+                <dt className="mt-1.5 text-[13px] text-white/75">years combined with John</dt>
+                <dd className="text-3xl font-medium leading-none tracking-[-0.03em]">{TEAM_YEARS}</dd>
+              </div>
+            </dl>
+            <ul className="mt-6 space-y-2.5 text-[15px] text-blue">
+              {IRMA_GLANCE.map((item) => (
+                <li key={item} className="flex gap-2.5">
+                  <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-red" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-[15px] font-medium text-blue" lang="es">
+              Se habla español.
+            </p>
+          </aside>
+        </Container>
+      </Section>
+
+      {/* Two professionals */}
+      <Section className="bg-cloud">
+        <Container>
+          <div className="max-w-2xl">
+            <Eyebrow>The Nelson Team</Eyebrow>
+            <h2 className="text-[1.75rem] font-medium leading-tight sm:text-4xl">
+              Two professionals. {TEAM_YEARS} years of experience. One commitment to you.
+            </h2>
+            <p className="mt-4 leading-relaxed">
+              You don’t get two agents doing the same job. You get two experienced professionals with skills that fit
+              together.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {TEAM_SKILLS.map((p) => (
+              <article key={p.name} className="rounded-lg bg-white p-7 sm:p-8">
+                <p className="text-sm font-medium text-red">{p.name}</p>
+                <h3 className="mt-2 text-2xl font-medium">{p.focus}</h3>
+                <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5 text-[15px] text-blue">
+                  {p.skills.map((s) => (
+                    <li key={s} className="flex gap-2.5">
+                      <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-red" />
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </Container>
       </Section>

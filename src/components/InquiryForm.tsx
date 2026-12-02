@@ -5,6 +5,7 @@ import { trackEvent } from "@/lib/track";
 import {
   INQUIRY_TYPE_LABELS,
   INQUIRY_TYPES,
+  LANGUAGES,
   SERVICE_FIELDS,
   SUBMIT_LABELS,
   todayInSanAntonio,
@@ -253,6 +254,24 @@ export function InquiryForm({
             className={`${inputClass} border-line`}
           />
           {fieldError("phone")}
+        </Field>
+        <Field label="Preferred language" htmlFor={id("language")}>
+          <select
+            id={id("language")}
+            name="language"
+            value={values.language || LANGUAGES[0]}
+            onChange={(e) => update("language", e.target.value)}
+            aria-invalid={errors.language ? true : undefined}
+            aria-describedby={describedBy("language")}
+            className={`${inputClass} select-chevron border-line pr-10`}
+          >
+            {LANGUAGES.map((l) => (
+              <option key={l} value={l} lang={l === "English" ? "en" : "es"}>
+                {l}
+              </option>
+            ))}
+          </select>
+          {fieldError("language")}
         </Field>
       </div>
 

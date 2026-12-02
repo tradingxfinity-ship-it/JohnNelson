@@ -65,6 +65,10 @@ export function ContactDetails({ className = "", inverse = false }: { className?
           </a>
         </dd>
       </div>
+      <div lang="es">
+        <dt className={`text-sm ${label}`}>¿Prefiere español?</dt>
+        <dd className={`mt-1 font-medium ${link}`}>Irma le atiende en español.</dd>
+      </div>
     </dl>
   );
 }

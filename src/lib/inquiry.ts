@@ -88,6 +88,9 @@ export const SERVICE_FIELDS: Record<InquiryType, FieldDef[]> = {
 export type InquiryValues = Record<string, string>;
 export type InquiryErrors = Record<string, string>;
 
+/** Preferred language for follow-up. Irma handles Spanish. */
+export const LANGUAGES = ["English", "Español (Spanish)"] as const;
+
 export const LIMITS = { short: 120, address: 200, notes: 2000 } as const;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -128,6 +131,9 @@ export function validateInquiry(values: InquiryValues): InquiryErrors {
       errors.phone = "Enter a valid phone number, or leave this blank.";
   }
 
+  if (v("language") && !(LANGUAGES as readonly string[]).includes(v("language")))
+    errors.language = "Choose a language from the list.";
+
   if (v("notes").length > LIMITS.notes) errors.notes = "Keep notes under 2,000 characters.";
 
   if (isInquiryType(values.inquiryType)) {
@@ -159,13 +165,14 @@ export function validateInquiry(values: InquiryValues): InquiryErrors {
 
 /** Field names that belong to the submitted inquiry, in display order. */
 export function inquiryFieldNames(type: InquiryType): string[] {
-  return ["fullName", "email", "phone", ...SERVICE_FIELDS[type].map((f) => f.name), "notes"];
+  return ["fullName", "email", "phone", "language", ...SERVICE_FIELDS[type].map((f) => f.name), "notes"];
 }
 
 export const FIELD_LABELS: Record<string, string> = {
   fullName: "Full name",
   email: "Email",
   phone: "Phone",
+  language: "Preferred language",
   notes: "Additional notes",
   preferredAreas: "Preferred areas",
   budgetRange: "Budget range",
