@@ -269,6 +269,9 @@ export const navLinks: (NavLink | NavGroup)[] = [
 ];
 
 /** Footer links that aren't in the main menu. */
-export const footerExtraLinks: NavLink[] = [{ href: "/rent", label: "Rentals" }];
+export const footerExtraLinks: NavLink[] = [
+  { href: "/rent", label: "Rentals" },
+  { href: "/reviews", label: "Reviews" },
+];
 
 export const CONTACT_HREF = "/#contact";

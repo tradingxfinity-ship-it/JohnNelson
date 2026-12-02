@@ -5,7 +5,7 @@
  */
 
 export type InquiryEmailInput = {
-  type: "buy" | "sell" | "rent" | "alert";
+  type: "buy" | "sell" | "rent" | "alert" | "testimonial";
   name: string;
   email: string;
   phone?: string;
@@ -25,9 +25,9 @@ const LINE = "#E3E7ED";
 const CLOUD = "#F5F6F9";
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 
-const HEADLINES = { buy: "wants to buy a home", sell: "wants to sell a home", rent: "is looking for a rental", alert: "wants alerts for new listings" };
-const LABELS = { buy: "Buying inquiry", sell: "Home valuation request", rent: "Rental inquiry", alert: "Listing alert request" };
-const REPLY_SUBJECTS = { buy: "Your home search", sell: "Your home valuation", rent: "Your rental search", alert: "Your home search alerts" };
+const HEADLINES = { buy: "wants to buy a home", sell: "wants to sell a home", rent: "is looking for a rental", alert: "wants alerts for new listings", testimonial: "shared a testimonial" };
+const LABELS = { buy: "Buying inquiry", sell: "Home valuation request", rent: "Rental inquiry", alert: "Listing alert request", testimonial: "Client testimonial" };
+const REPLY_SUBJECTS = { buy: "Your home search", sell: "Your home valuation", rent: "Your rental search", alert: "Your home search alerts", testimonial: "Thank you for your kind words" };
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -92,13 +92,13 @@ export function buildInquiryEmail(input: InquiryEmailInput) {
   ${
     notes
       ? `<tr><td style="padding:22px 28px 0">
-    <p style="margin:0 0 8px;font:600 13px/1.4 ${FONT};color:${SLATE}">Their message</p>
+    <p style="margin:0 0 8px;font:600 13px/1.4 ${FONT};color:${SLATE}">${type === "testimonial" ? "Their testimonial" : "Their message"}</p>
     <div style="border-left:3px solid ${RED};background:${CLOUD};padding:14px 16px;border-radius:0 6px 6px 0;font:15px/1.55 ${FONT};color:${BLUE};white-space:pre-wrap">${esc(notes)}</div>
   </td></tr>`
       : ""
   }
   <tr><td style="padding:24px 28px 26px">
-    <p style="margin:0;font:13px/1.55 ${FONT};color:${SLATE}">Sent from the contact form on your website on ${esc(submittedAt)} (San Antonio time). Hit Reply to answer ${esc(first)} directly.</p>
+    <p style="margin:0;font:13px/1.55 ${FONT};color:${SLATE}">Sent from ${type === "testimonial" ? "the review form" : "the contact form"} on your website on ${esc(submittedAt)} (San Antonio time). Hit Reply to answer ${esc(first)} directly.</p>
   </td></tr>
 </table>
 <p style="margin:16px 0 0;font:12px/1.5 ${FONT};color:${SLATE}">Get It Sold Realty · The Nelson Team</p>
@@ -113,7 +113,7 @@ export function buildInquiryEmail(input: InquiryEmailInput) {
     `Email: ${email}`,
     ...(phone ? [`Phone: ${phone.display}`] : []),
     ...details.map(([k, v]) => `${k}: ${v || "Not given"}`),
-    ...(notes ? ["", "Their message:", notes] : []),
+    ...(notes ? ["", type === "testimonial" ? "Their testimonial:" : "Their message:", notes] : []),
     "",
     `Sent ${submittedAt} (San Antonio time). Reply to this email to answer ${first} directly.`,
   ].join("\n");
