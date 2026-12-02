@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SORTS, type Listing, type SortKey } from "@/lib/listingFormat";
 import { ListingCard } from "./ListingCard";
 
@@ -22,6 +22,16 @@ export function SearchResults({ listings, summary, sort }: { listings: Listing[]
   const [mapOpen, setMapOpen] = useState(true);
   const hasPins = listings.some((l) => l.Latitude != null && l.Longitude != null);
   const showMap = hasPins && mapOpen;
+  // The map's code and tiles load only when it can be seen: on desktop, or after "Map" is tapped on a phone
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setWide(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  const mountMap = (wide && showMap) || mobileView === "map";
 
   // Sorting submits the search form so the other filters are kept
   const onSort = (value: string) => {
@@ -104,7 +114,7 @@ export function SearchResults({ listings, summary, sort }: { listings: Listing[]
               mobileView === "map" ? "h-[70vh]" : "hidden"
             } ${showMap ? "lg:sticky lg:top-28 lg:block lg:h-[calc(100vh-9rem)]" : "lg:hidden"}`}
           >
-            <ListingsMap listings={listings} />
+            {mountMap && <ListingsMap listings={listings} />}
           </div>
         )}
       </div>

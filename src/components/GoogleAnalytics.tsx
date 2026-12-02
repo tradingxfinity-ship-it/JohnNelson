@@ -15,6 +15,7 @@ const GA_ID =
  * Page views on in-site navigation are recorded by GA4's enhanced measurement
  * ("page changes based on browser history events", on by default).
  * Phone, text and email link clicks are sent as contact events.
+ * The tag loads after the page has finished loading, so it doesn't slow the first view.
  */
 export function GoogleAnalytics() {
   useEffect(() => {
@@ -32,8 +33,8 @@ export function GoogleAnalytics() {
   if (!GA_ID || !/^G-[A-Z0-9]+$/.test(GA_ID)) return null;
   return (
     <>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-      <Script id="ga4-init" strategy="afterInteractive">
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
+      <Script id="ga4-init" strategy="lazyOnload">
         {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
       </Script>
     </>
