@@ -131,7 +131,7 @@ From the MLS Rules (Section 18, September 2024 version) and LERA's data agreemen
 |---|---|---|
 | "Real Estate Is About More Than Property. It's About People." | Intro and homepage Meet section | ✅ |
 | Experience Beyond the Contract (broker/owner, USMC veteran, investor, builder, Reino Builders) | Done, including broker/owner; Reino Builders not named yet | 🟡 ⏸ Reino disclosure |
-| A Personal Touch (Irma) | Done, no title | 🟡 ⏸ Irma's title |
+| A Personal Touch (Irma) | Done: title, 20 years, specialties, at-a-glance list, and John and Irma's skills (from John's notes, December 3, 2026) | ✅ |
 | Helping Families Navigate Life's Transitions | Done | ✅ |
 | Rooted in Service (Marine service, outreach, recovery ministry) | Done | ✅ |
 | Let's Talk About Your Next Chapter (sign-off) | Done | ✅ |
@@ -167,8 +167,8 @@ From the MLS Rules (Section 18, September 2024 version) and LERA's data agreemen
 |---|---|
 | Brokerage: John has left Real Broker. The site now shows Get It Sold Realty as the brokerage and John as Broker/Owner (license 600636). Confirm the title, and whether the firm has its own TREC license number (`brokerage.firmLicense`). | 🟡 confirm firm license |
 | Broker disclosure wording; filled-in TREC brokerage services form | ⏸ |
-| Irma's title and license | ⏸ |
-| Stats: 290+ homes, $100M+, 19 years | ⏸ |
+| Irma's title ✅ (Real Estate Agent · Buyer & Seller Specialist · Bilingual); license number | ⏸ |
+| Stats: 290+ homes, $100M+, 40+ years combined (Irma 20, from John's notes) | ✅ years; ⏸ homes and sales |
 | Any senior-specialist designation before claiming one | ⏸ |
 | Logo and brand assets | ✅ Logo received (PNG on white). A transparent or SVG version would look sharper on blue. |
 | Current professional photos | ⏸ |
@@ -193,4 +193,14 @@ Done on November 22, 2026:
 
 Still to do:
 7. Local resource and article pages, once topics are approved.
-8. A Client Reviews page, a booking calendar for consultations, analytics, and a CRM connection.
+8. A booking calendar for consultations and a CRM connection. (Analytics ✅ done December 2, 2026. Client testimonials ⏸ on hold: waiting on quotes John's clients agree to share.)
+9. **Spanish pages (option 3: key pages, not the whole site).** Spanish versions at `/es/…`, with an "Español" link in the header and footer and hreflang tags pairing each page with its English version:
+   - Inicio (home), with Irma as the Spanish-speaking contact
+   - Comprar (buy guide and FAQs), at `/es/comprar-casa`
+   - Vender (sell)
+   - Rentar (rent)
+   - Compradores por primera vez y ayuda para el enganche (first-time buyers and down payment help)
+   - The contact form in Spanish, with leads marked "Spanish (Irma to follow up)"
+
+   Written in natural Texas Spanish, not word for word. Irma reviews every page before it goes live. MLS listing descriptions stay in English. A Google Translate button was ruled out: poor quality and no search benefit.
+10. **Irma's landing pages (from John's notes, December 3, 2026)**, each featuring Irma with a contact form: first-time homebuyers (with the home-buying process), down payment assistance in San Antonio (with "buying with limited savings"), home staging (with virtual staging and preparing a home to sell), and a bilingual agent page at `/spanish-speaking-real-estate-agent` ("realtor" only if NAR membership is confirmed). The closing process becomes a blog post.
