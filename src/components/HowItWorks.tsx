@@ -335,7 +335,7 @@ function LogoMark() {
       <span aria-hidden className="hiw-ring absolute inset-0 rounded-2xl border-2 border-blue/30" />
       <span aria-hidden className="hiw-ring absolute inset-0 rounded-2xl border-2 border-blue/15" style={{ animationDelay: ".35s" }} />
       <div className="hiw-logo hiw-shine relative overflow-hidden rounded-2xl bg-white p-5 shadow-[0_18px_40px_-12px_rgb(0_40_104/0.35)] ring-1 ring-blue/10 sm:p-6">
-        <Image src="/images/logo-mark.png" alt="" width={880} height={548} sizes="240px" className="h-auto w-[140px] sm:w-[220px]" priority />
+        <Image src="/images/logo-mark.png" alt="" width={880} height={548} sizes="240px" className="h-auto w-[140px] sm:w-[220px]" />
       </div>
     </div>
   );

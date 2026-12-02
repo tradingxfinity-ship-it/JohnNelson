@@ -49,7 +49,7 @@ export function PortfolioGrid() {
       <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {homes.map((h, i) => (
           <li key={h.src}>
-            <HomeCard home={h} priority={i < 3} onOpen={() => openHomes(homes, i, area)} />
+            <HomeCard home={h} priority={false} onOpen={() => openHomes(homes, i, area)} />
           </li>
         ))}
       </ul>

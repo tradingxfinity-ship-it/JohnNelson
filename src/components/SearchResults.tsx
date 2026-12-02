@@ -51,6 +51,7 @@ export function SearchResults({ listings, summary, sort }: { listings: Listing[]
 
   return (
     <div className="mt-8">
+      <h2 className="sr-only">Search results</h2>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-[15px]" aria-live="polite">
           {summary}
@@ -91,7 +92,7 @@ export function SearchResults({ listings, summary, sort }: { listings: Listing[]
         >
           {listings.map((l, i) => (
             <li key={l.ListingKey}>
-              <ListingCard listing={l} priority={i < 3} />
+              <ListingCard listing={l} priority={i === 0} />
             </li>
           ))}
         </ul>

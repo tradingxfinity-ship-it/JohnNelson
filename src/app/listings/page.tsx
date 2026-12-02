@@ -35,7 +35,7 @@ export default async function ListingsPage() {
           <ul className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {results.listings.map((l, i) => (
               <li key={l.ListingKey}>
-                <ListingCard listing={l} priority={i < 3} />
+                <ListingCard listing={l} priority={i === 0} />
               </li>
             ))}
           </ul>
