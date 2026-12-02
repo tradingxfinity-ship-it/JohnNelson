@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import {
   ACRE_STEPS,
@@ -66,9 +65,19 @@ export function SearchForm({ filters, action, placeName }: { filters: ListingFil
         {placeName ? (
           <p className="flex h-12 items-center justify-between gap-3 rounded-md border border-line bg-white px-3 text-[15px] text-blue">
             <span className="truncate font-medium">{placeName} area</span>
-            <Link href="/homes" className="shrink-0 text-sm underline underline-offset-4">
+            <button
+              type="button"
+              aria-controls="area-picker"
+              onClick={() => {
+                const picker = document.getElementById("area-picker") as HTMLDetailsElement | null;
+                if (!picker) return;
+                picker.open = true;
+                picker.querySelector("summary")?.focus();
+              }}
+              className="shrink-0 text-sm underline underline-offset-4"
+            >
               Change
-            </Link>
+            </button>
           </p>
         ) : (
           <label>
