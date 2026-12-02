@@ -48,6 +48,7 @@ export const SERVICE_PAGES: Record<InquiryType, ServiceCopy> = {
       ],
       links: [
         { href: "/homes", label: "Search homes" },
+        { href: "/first-time-homebuyers", label: "First-time buyers and down payment help" },
         { href: "/veterans", label: "Buying with a VA loan" },
         { href: "/land", label: "Buying land" },
       ],

@@ -116,6 +116,7 @@ export const buildingInvesting = {
 
 /** The specialty pages in the header's "Who we help" menu and the footer. */
 export const specialties = [
+  { href: "/first-time-homebuyers", label: "First-time homebuyers", blurb: "Mortgage basics, down payment help, and guidance in English or Spanish" },
   { href: "/senior-transitions", label: "Seniors & downsizing", blurb: "Downsizing, inherited homes, and helping parents move" },
   { href: "/veterans", label: "Veterans & military", blurb: "PCS moves, VA loans, and selling or renting when you get orders" },
   { href: "/land", label: "Land & acreage", blurb: "Hill Country lots, acreage, and building on your land" },

@@ -13,6 +13,7 @@ const PAGES = [
   "/homes",
   "/listings",
   "/buy",
+  "/first-time-homebuyers",
   "/sell",
   "/rent",
   "/portfolio",
