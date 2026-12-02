@@ -120,7 +120,7 @@ Environment variables (server-side only; never commit `.env.local`):
 | `INQUIRY_TO_EMAIL` | no | delivery address, or several separated by commas; default `getitsoldsa@gmail.com`. Keep personal addresses here, not in the code: the repository is public |
 | `INQUIRY_FROM_EMAIL` | no | From address; default `SMTP_USER` |
 | `NEXT_PUBLIC_SITE_URL` | once the custom domain is live | the live URL, used for canonical links, the sitemap, and share previews. Defaults to https://johnnelson.vercel.app |
-| `NEXT_PUBLIC_GA_ID` | no | Google Analytics 4 measurement ID (`G-…`). When set, the GA4 tag loads and records page views, `generate_lead` (inquiry and search-alert forms, with the form type only, never personal details) and `contact_click` (phone, text and email links). Redeploy after changing it |
+| `NEXT_PUBLIC_GA_ID` | no | Overrides the Google Analytics 4 measurement ID. The live site already uses the business property `G-LLWL6RDXQL`; local and preview builds send nothing unless this is set. The GA4 tag loads and records page views, `generate_lead` (inquiry and search-alert forms, with the form type only, never personal details) and `contact_click` (phone, text and email links). Redeploy after changing it |
 | `EMAIL_TRANSPORT=log` | dev only | prints emails to the terminal instead of sending. Ignored in production |
 
 **Using the Gmail account (getitsoldsa@gmail.com):**

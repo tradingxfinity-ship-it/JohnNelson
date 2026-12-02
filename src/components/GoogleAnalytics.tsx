@@ -4,10 +4,14 @@ import Script from "next/script";
 import { useEffect } from "react";
 import { trackEvent } from "@/lib/track";
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+/** The business's GA4 property ("Get It Sold Realty"). Measurement IDs are public; only live production builds report to it. */
+const PRODUCTION_GA_ID = "G-LLWL6RDXQL";
+const GA_ID =
+  process.env.NEXT_PUBLIC_GA_ID || (process.env.NEXT_PUBLIC_VERCEL_ENV === "production" ? PRODUCTION_GA_ID : undefined);
 
 /**
- * Google Analytics 4. Loads only when NEXT_PUBLIC_GA_ID is set (e.g. G-XXXXXXXXXX).
+ * Google Analytics 4. Loads on the live (Vercel production) site, or wherever NEXT_PUBLIC_GA_ID is set.
+ * Local and preview builds send nothing, so test visits don't skew the numbers.
  * Page views on in-site navigation are recorded by GA4's enhanced measurement
  * ("page changes based on browser history events", on by default).
  * Phone, text and email link clicks are sent as contact events.
