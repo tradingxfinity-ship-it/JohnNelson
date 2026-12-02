@@ -42,6 +42,7 @@ SEO work on the site:
 - ✅ San Antonio or Hill Country in every main page title
 - ✅ Area pages published November 26, 2026 at `/areas`: Canyon Lake, Boerne, Helotes, Stone Oak, Alamo Heights, Schertz. Linked from the footer and the About page's service areas. John is still reviewing the local details
 - ✅ Buy and Sell pages expanded with guidance and common questions (about 700 and 660 words). Rent left short (low priority)
+- ✅ Mobile speed checked with PageSpeed Insights (December 2, 2026): home 97, portfolio 99, Boerne area page 99, search 84; accessibility, best practices and SEO 100 on all. Photos served as AVIF, Analytics loads after the page, the phone map loads only when opened
 - 🟡 Vercel Web Analytics code added; turn it on in the Vercel project's Analytics tab
 - 🟡 Google Analytics 4 code added (page views, form leads, phone/text/email clicks); property G-LLWL6RDXQL; mark `generate_lead` as a key event in GA4
 - ⏸ Regular blog posts, reviewed by John and Irma
