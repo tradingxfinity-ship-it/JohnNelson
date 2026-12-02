@@ -47,8 +47,8 @@ SEO work on the site:
 - 🟡 Google Analytics 4 code added (page views, form leads, phone/text/email clicks); property G-LLWL6RDXQL; mark `generate_lead` as a key event in GA4
 - ⏸ Regular blog posts, reviewed by John and Irma
 - ⏸ Google Business Profile (John's account)
-- ✅ Search page (December 1, 2026): map with price pins, sorting, size/land/year filters folded on phones, "Email me new listings" requests (sent to John and Irma as leads; they set up the alerts), and 12 area search pages at `/homes-for-sale/<area>` (`src/content/searchPlaces.ts`)
-- ⏸ When the MLS feed is live: area search pages and listing pages join the sitemap and become indexable automatically; check each area's city/ZIP matches against real data
+- ✅ Search page (December 1, 2026): map with price pins, sorting, size/land/year filters folded on phones, "Email me new listings" requests (sent to John and Irma as leads; they set up the alerts), and 61 area search pages at `/homes-for-sale/<area>`, grouped by region (`src/content/searchPlaces.ts`; towns from John’s community list added December 3, 2026)
+- ⏸ When the MLS feed is live: area search pages and listing pages join the sitemap and become indexable automatically; check each area's city/ZIP matches against real data, then add San Antonio neighborhoods (Alamo Ranch, Rogers Ranch, Sonterra…) by MLS subdivision name
 
 ### MLS data: LERA MLS via IDX
 - John's MLS is **LERA MLS** (✅ confirmed November 2026 that he is an active member), the former San Antonio Board of Realtors MLS (renamed August 2025, leramls.com).

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { searchPlaces, type SearchPlace } from "@/content/searchPlaces";
+import { placesByRegion, type SearchPlace } from "@/content/searchPlaces";
 import { describeFilters, type ListingFilters } from "@/lib/listingFormat";
 import { searchListings } from "@/lib/listings";
 import { ListingNotice } from "./ListingNotice";
@@ -71,21 +71,35 @@ export async function HomesSearch({
 
       <nav aria-label="Homes for sale by area" className="mt-12">
         <h2 className="text-sm font-medium text-blue">Homes for sale by area</h2>
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {searchPlaces.map((p) => (
-            <li key={p.slug}>
-              <Link
-                href={`/homes-for-sale/${p.slug}`}
-                aria-current={p.slug === place?.slug ? "page" : undefined}
-                className={`inline-flex min-h-10 items-center rounded-full border px-4 text-sm font-medium transition-colors ${
-                  p.slug === place?.slug ? "border-blue bg-blue text-white" : "border-line text-blue hover:border-blue"
-                }`}
-              >
-                {p.name}
-              </Link>
-            </li>
+        <div className="mt-3 divide-y divide-line border-y border-line">
+          {placesByRegion().map(({ region, places }, i) => (
+            <details key={region} open={place ? places.some((p) => p.slug === place.slug) : i === 0} className="group">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-2 font-medium text-blue [&::-webkit-details-marker]:hidden">
+                <span>
+                  {region} <span className="text-sm font-normal text-slate">({places.length})</span>
+                </span>
+                <span aria-hidden className="text-lg leading-none transition-transform group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <ul className="flex flex-wrap gap-2 pb-4 pt-1">
+                {places.map((p) => (
+                  <li key={p.slug}>
+                    <Link
+                      href={`/homes-for-sale/${p.slug}`}
+                      aria-current={p.slug === place?.slug ? "page" : undefined}
+                      className={`inline-flex min-h-10 items-center rounded-full border px-4 text-sm font-medium transition-colors ${
+                        p.slug === place?.slug ? "border-blue bg-blue text-white" : "border-line text-blue hover:border-blue"
+                      }`}
+                    >
+                      {p.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
           ))}
-        </ul>
+        </div>
       </nav>
 
       {results.source === "lera" && <ListingNotice fetchedAt={results.fetchedAt} />}
