@@ -43,6 +43,7 @@ SEO work on the site:
 - ✅ Area pages published November 26, 2026 at `/areas`: Canyon Lake, Boerne, Helotes, Stone Oak, Alamo Heights, Schertz. Linked from the footer and the About page's service areas. John is still reviewing the local details
 - ✅ Buy and Sell pages expanded with guidance and common questions (about 700 and 660 words). Rent left short (low priority)
 - 🟡 Vercel Web Analytics code added; turn it on in the Vercel project's Analytics tab
+- 🟡 Google Analytics 4 code added (page views, form leads, phone/text/email clicks); goes live once `NEXT_PUBLIC_GA_ID` is set in Vercel
 - ⏸ Regular blog posts, reviewed by John and Irma
 - ⏸ Google Business Profile (John's account)
 - ✅ Search page (December 1, 2026): map with price pins, sorting, size/land/year filters folded on phones, "Email me new listings" requests (sent to John and Irma as leads; they set up the alerts), and 12 area search pages at `/homes-for-sale/<area>` (`src/content/searchPlaces.ts`)
@@ -158,7 +159,7 @@ From the MLS Rules (Section 18, September 2024 version) and LERA's data agreemen
 | Consultation scheduling | None (contact form only) | ❌ |
 | CRM-connected contact workflow | Email only | ❌ ⏸ which CRM (Lofty?) |
 | Verified testimonials with links to source | Zillow, linked | ✅ |
-| Tracking (inquiries, bookings, search visibility) | Visitor analytics code added, not turned on; inquiries and bookings not tracked; no Search Console yet | 🟡 |
+| Tracking (inquiries, bookings, search visibility) | Vercel Analytics and GA4 code added, waiting on the GA4 ID; inquiry and alert submissions tracked as GA4 leads; no Search Console yet | 🟡 |
 
 ### To confirm before publishing (from John)
 | Item | Status |

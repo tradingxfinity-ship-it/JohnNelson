@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Sans } from "next/font/google";
 import { AlbumViewer } from "@/components/AlbumViewer";
 import { Footer } from "@/components/Footer";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ScrollReveal />
         <JsonLd data={businessGraph()} />
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type FormEvent } from "react";
+import { trackEvent } from "@/lib/track";
 import { site } from "@/content/site";
 import { buttonStyles } from "./ui";
 
@@ -29,7 +30,10 @@ export function SaveSearch({ summary, place }: { summary: string; place?: string
         body: JSON.stringify({ ...data, query: window.location.search.slice(1), place, startedAt: startedAt.current }),
       });
       const json = await res.json().catch(() => ({}));
-      if (res.ok && json.ok) return setStatus("done");
+      if (res.ok && json.ok) {
+        trackEvent("generate_lead", { form: "search_alert" });
+        return setStatus("done");
+      }
       setErrors(json.errors ?? {});
       setMessage(json.message ?? "Something went wrong. Please try again.");
       setStatus("error");

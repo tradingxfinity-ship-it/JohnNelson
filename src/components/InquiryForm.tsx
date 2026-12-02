@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { trackEvent } from "@/lib/track";
 import {
   INQUIRY_TYPE_LABELS,
   INQUIRY_TYPES,
@@ -94,6 +95,7 @@ export function InquiryForm({
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; errors?: InquiryErrors; message?: string };
       if (res.ok && data.ok) {
         setStatus("success");
+        trackEvent("generate_lead", { form: "inquiry", inquiry_type: type || "unknown" });
         requestAnimationFrame(() => resultRef.current?.focus());
         return;
       }

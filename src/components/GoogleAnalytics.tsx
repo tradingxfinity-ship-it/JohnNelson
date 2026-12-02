@@ -1,0 +1,37 @@
+"use client";
+
+import Script from "next/script";
+import { useEffect } from "react";
+import { trackEvent } from "@/lib/track";
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+
+/**
+ * Google Analytics 4. Loads only when NEXT_PUBLIC_GA_ID is set (e.g. G-XXXXXXXXXX).
+ * Page views on in-site navigation are recorded by GA4's enhanced measurement
+ * ("page changes based on browser history events", on by default).
+ * Phone, text and email link clicks are sent as contact events.
+ */
+export function GoogleAnalytics() {
+  useEffect(() => {
+    if (!GA_ID) return;
+    function onClick(e: MouseEvent) {
+      const link = (e.target as Element | null)?.closest?.("a[href]");
+      const href = link?.getAttribute("href") ?? "";
+      const method = href.startsWith("tel:") ? "phone" : href.startsWith("sms:") ? "text" : href.startsWith("mailto:") ? "email" : null;
+      if (method) trackEvent("contact_click", { method, page_path: window.location.pathname });
+    }
+    document.addEventListener("click", onClick, { capture: true });
+    return () => document.removeEventListener("click", onClick, { capture: true });
+  }, []);
+
+  if (!GA_ID || !/^G-[A-Z0-9]+$/.test(GA_ID)) return null;
+  return (
+    <>
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+      <Script id="ga4-init" strategy="afterInteractive">
+        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
+      </Script>
+    </>
+  );
+}
