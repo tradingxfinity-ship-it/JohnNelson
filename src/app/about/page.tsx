@@ -143,10 +143,10 @@ export default function AboutPage() {
             </div>
 
             {/* Photo: shown near its real size (the original is 800px wide) so it stays sharp; nothing laid over the faces */}
-            <figure className="relative mx-auto w-full max-w-[520px] sm:px-6 sm:pb-8 lg:mx-0 lg:w-[480px] xl:w-[520px]">
+            <figure className="relative mx-auto w-full max-w-[520px] overflow-hidden rounded-[1.5rem] bg-white shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)] sm:overflow-visible sm:rounded-none sm:bg-transparent sm:px-6 sm:pb-8 sm:shadow-none lg:mx-0 lg:w-[480px] xl:w-[520px]">
               <div aria-hidden className="absolute inset-x-2 bottom-0 top-8 hidden rounded-[2rem] border-2 border-red-light/50 sm:block" />
               {site.images.team && (
-                <div className="relative overflow-hidden rounded-[1.75rem] bg-[#2a2d33] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)] ring-1 ring-white/15">
+                <div className="relative overflow-hidden bg-[#2a2d33] sm:rounded-[1.75rem] sm:shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)] sm:ring-1 sm:ring-white/15">
                   <Image
                     src={site.images.team.src}
                     alt={site.images.team.alt}
@@ -160,28 +160,28 @@ export default function AboutPage() {
                 </div>
               )}
 
-              {/* Name tags sit on the frame's edges, clear of their faces */}
-              <figcaption className="mt-4 flex flex-wrap gap-2 sm:contents">
-                <span className="flex items-center sm:absolute sm:-left-3 sm:bottom-0 gap-3 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-blue shadow-[0_16px_40px_-16px_rgb(0_0_0/0.6)]">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red text-white">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
+              {/* Phones: a two-column caption under the photo. Larger screens: name pills on the frame's edges, clear of their faces */}
+              <figcaption className="grid grid-cols-2 divide-x divide-line sm:contents">
+                <span className="flex min-w-0 items-center gap-2.5 px-3.5 py-3 text-blue sm:absolute sm:bottom-0 sm:gap-3 sm:rounded-full sm:bg-white sm:py-1.5 sm:pl-1.5 sm:pr-4 sm:shadow-[0_16px_40px_-16px_rgb(0_0_0/0.6)] sm:-left-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-red text-white sm:h-8 sm:w-8">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
                       <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" />
                     </svg>
                   </span>
-                  <span className="leading-tight">
-                    <span className="block text-sm font-medium">John Nelson</span>
-                    <span className="block text-xs text-slate">Broker/Owner · USMC veteran</span>
+                  <span className="min-w-0 leading-tight">
+                    <span className="block text-[13px] font-medium sm:text-sm">John Nelson</span>
+                    <span className="block text-[11px] text-slate sm:text-xs">Broker/Owner · USMC veteran</span>
                   </span>
                 </span>
-                <span className="flex items-center sm:absolute sm:-right-3 sm:bottom-0 gap-3 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-blue shadow-[0_16px_40px_-16px_rgb(0_0_0/0.6)]">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue text-white">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
+                <span className="flex min-w-0 items-center gap-2.5 px-3.5 py-3 text-blue sm:absolute sm:bottom-0 sm:gap-3 sm:rounded-full sm:bg-white sm:py-1.5 sm:pl-1.5 sm:pr-4 sm:shadow-[0_16px_40px_-16px_rgb(0_0_0/0.6)] sm:-right-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue text-white sm:h-8 sm:w-8">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
                       <path d="M4 5h16v11H9l-5 4z" />
                     </svg>
                   </span>
-                  <span className="leading-tight">
-                    <span className="block text-sm font-medium">Irma Nelson</span>
-                    <span className="block text-xs text-slate">Agent · English &amp; Español</span>
+                  <span className="min-w-0 leading-tight">
+                    <span className="block text-[13px] font-medium sm:text-sm">Irma Nelson</span>
+                    <span className="block text-[11px] text-slate sm:text-xs">Agent · English &amp; Español</span>
                   </span>
                 </span>
               </figcaption>
@@ -191,18 +191,18 @@ export default function AboutPage() {
           {/* Track record */}
           <dl
             aria-label="By the numbers"
-            className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/15 ring-1 ring-white/15 lg:mt-16 lg:grid-cols-4"
+            className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/15 ring-1 ring-white/15 sm:mt-14 lg:mt-16 lg:grid-cols-4"
           >
             {[
               ...site.stats,
               { value: site.zillow.rating, label: `Zillow rating, ${site.zillow.reviewCount} reviews` },
             ].map((stat, i) => (
-              <div key={stat.label} className="flex flex-col-reverse gap-1 bg-blue px-5 py-5 sm:px-7 sm:py-6">
-                <dt className="text-[13px] text-white/70 sm:text-sm">{stat.label}</dt>
-                <dd className="flex items-center gap-2 text-3xl font-medium tracking-[-0.03em] text-white sm:text-4xl">
+              <div key={stat.label} className="flex flex-col-reverse gap-0.5 bg-blue px-4 py-4 sm:gap-1 sm:px-7 sm:py-6">
+                <dt className="text-xs leading-snug text-white/70 sm:text-sm">{stat.label}</dt>
+                <dd className="flex flex-wrap items-center gap-x-2 text-2xl font-medium tracking-[-0.03em] text-white sm:text-4xl">
                   {stat.value}
                   {i === 3 && (
-                    <span aria-hidden className="text-base text-red-light">
+                    <span aria-hidden className="text-xs text-red-light sm:text-base">
                       ★★★★★
                     </span>
                   )}
