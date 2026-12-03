@@ -143,45 +143,41 @@ export default function AboutPage() {
             </div>
 
             {/* Photo: shown near its real size (the original is 800px wide) so it stays sharp; nothing laid over the faces */}
-            <figure className="relative mx-auto w-full max-w-[520px] overflow-hidden rounded-[1.5rem] bg-white shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)] sm:overflow-visible sm:rounded-none sm:bg-transparent sm:px-6 sm:pb-8 sm:shadow-none lg:mx-0 lg:w-[480px] xl:w-[520px]">
-              <div aria-hidden className="absolute inset-x-2 bottom-0 top-8 hidden rounded-[2rem] border-2 border-red-light/50 sm:block" />
+            <figure className="mx-auto w-full max-w-[520px] overflow-hidden rounded-[1.5rem] bg-white shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)] lg:mx-0 lg:w-[480px] xl:w-[520px]">
               {site.images.team && (
-                <div className="relative overflow-hidden bg-[#2a2d33] sm:rounded-[1.75rem] sm:shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)] sm:ring-1 sm:ring-white/15">
-                  <Image
-                    src={site.images.team.src}
-                    alt={site.images.team.alt}
-                    width={site.images.team.width}
-                    height={site.images.team.height}
-                    priority
-                    quality={90}
-                    sizes="(min-width: 1280px) 520px, (min-width: 1024px) 480px, (min-width: 640px) 520px, 100vw"
-                    className="h-auto w-full"
-                  />
-                </div>
+                <Image
+                  src={site.images.team.src}
+                  alt={site.images.team.alt}
+                  width={site.images.team.width}
+                  height={site.images.team.height}
+                  priority
+                  quality={90}
+                  sizes="(min-width: 1280px) 520px, (min-width: 1024px) 480px, (min-width: 640px) 520px, 100vw"
+                  className="h-auto w-full bg-[#2a2d33]"
+                />
               )}
-
-              {/* Phones: a two-column caption under the photo. Larger screens: name pills on the frame's edges, clear of their faces */}
-              <figcaption className="grid grid-cols-2 divide-x divide-line sm:contents">
-                <span className="flex min-w-0 items-center gap-2.5 px-3.5 py-3 text-blue sm:absolute sm:bottom-0 sm:gap-3 sm:rounded-full sm:bg-white sm:py-1.5 sm:pl-1.5 sm:pr-4 sm:shadow-[0_16px_40px_-16px_rgb(0_0_0/0.6)] sm:-left-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-red text-white sm:h-8 sm:w-8">
+              {/* John and Irma named under the photo, clear of their faces */}
+              <figcaption className="grid grid-cols-2 divide-x divide-line">
+                <span className="flex min-w-0 items-center gap-2.5 px-3.5 py-3 text-blue sm:gap-3 sm:px-5 sm:py-4">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-red text-white sm:h-9 sm:w-9">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
                       <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" />
                     </svg>
                   </span>
                   <span className="min-w-0 leading-tight">
-                    <span className="block text-[13px] font-medium sm:text-sm">John Nelson</span>
-                    <span className="block text-[11px] text-slate sm:text-xs">Broker/Owner · USMC veteran</span>
+                    <span className="block text-[13px] font-medium sm:text-[15px]">John Nelson</span>
+                    <span className="mt-0.5 block text-[11px] text-slate sm:text-[13px]">Broker/Owner · USMC veteran</span>
                   </span>
                 </span>
-                <span className="flex min-w-0 items-center gap-2.5 px-3.5 py-3 text-blue sm:absolute sm:bottom-0 sm:gap-3 sm:rounded-full sm:bg-white sm:py-1.5 sm:pl-1.5 sm:pr-4 sm:shadow-[0_16px_40px_-16px_rgb(0_0_0/0.6)] sm:-right-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue text-white sm:h-8 sm:w-8">
+                <span className="flex min-w-0 items-center gap-2.5 px-3.5 py-3 text-blue sm:gap-3 sm:px-5 sm:py-4">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue text-white sm:h-9 sm:w-9">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
                       <path d="M4 5h16v11H9l-5 4z" />
                     </svg>
                   </span>
                   <span className="min-w-0 leading-tight">
-                    <span className="block text-[13px] font-medium sm:text-sm">Irma Nelson</span>
-                    <span className="block text-[11px] text-slate sm:text-xs">Agent · English &amp; Español</span>
+                    <span className="block text-[13px] font-medium sm:text-[15px]">Irma Nelson</span>
+                    <span className="mt-0.5 block text-[11px] text-slate sm:text-[13px]">Agent · English &amp; Español</span>
                   </span>
                 </span>
               </figcaption>
