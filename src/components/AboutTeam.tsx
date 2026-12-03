@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { site } from "@/content/site";
+import { CONTACT_HREF, site } from "@/content/site";
 import { ButtonLink, Container, Eyebrow, Section } from "./ui";
 
 /**
@@ -130,25 +130,130 @@ const Check = ({ light = false }: { light?: boolean }) => (
   </svg>
 );
 
-/** "Meet Irma": her story and strengths beside a profile card. */
-export function IrmaProfile() {
+type Profile = {
+  id: string;
+  who: keyof typeof PORTRAITS;
+  first: string;
+  eyebrow: string;
+  headline: string;
+  intro: ReactNode;
+  strengths: { title: string; body: string; icon: ReactNode }[];
+  title: string;
+  pill: { label: ReactNode; icon: string };
+  stats: [{ value: string; label: string }, { value: string; label: string }];
+  glance: string[];
+  note?: string;
+};
+
+const IRMA: Profile = {
+  id: "irma",
+  who: "irma",
+  first: "Irma",
+  eyebrow: "Meet Irma",
+  headline: "Finding the right home. Creating opportunities.",
+  intro: (
+    <>
+      Irma Nelson has spent {IRMA_YEARS} years helping people buy and sell homes in San Antonio and the Hill Country,
+      whether that’s a first home, a next home, downsizing for retirement, or selling a property they’ve owned for years.
+      She’s an experienced agent in her own right, with her own expertise and professional relationships.
+    </>
+  ),
+  strengths: IRMA_STRENGTHS,
+  title: "Real Estate Agent · Buyer & Seller Specialist",
+  pill: { label: <>English &amp; <span lang="es">Español</span></>, icon: "M4 5h16v11H9l-5 4z" },
+  stats: [
+    { value: IRMA_YEARS, label: "years in real estate" },
+    { value: TEAM_YEARS, label: "years combined with John" },
+  ],
+  glance: IRMA_GLANCE,
+};
+
+const JOHN: Profile = {
+  id: "john",
+  who: "john",
+  first: "John",
+  eyebrow: "Meet John",
+  headline: "Experience beyond the contract. Protecting your investment.",
+  intro: (
+    <>
+      John Nelson is the broker/owner of Get It Sold Realty, a United States Marine Corps veteran, and an experienced
+      real estate investor, homebuilder, and renovation professional. He brings a builder’s and an investor’s eye to every
+      home, so you see both the opportunities and the potential problems before you commit.
+    </>
+  ),
+  strengths: [
+    {
+      title: "A builder’s eye",
+      body: "John knows what goes into building a home, so he looks past fresh paint to the roof, foundation, drainage, and systems, and points out what deserves a closer look from your inspector.",
+      icon: (
+        <svg {...icon}>
+          <path d="M3 21h18M5 21V10l7-5 7 5v11" />
+          <path d="M9 21v-5h6v5M10 11h4" />
+        </svg>
+      ),
+    },
+    {
+      title: "Renovation and remodeling",
+      body: "Updating before you sell, or buying a home that needs work? John’s renovation experience helps you weigh what repairs really cost and which updates are worth doing.",
+      icon: (
+        <svg {...icon}>
+          <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" />
+        </svg>
+      ),
+    },
+    {
+      title: "Investment analysis",
+      body: "From rental homes to land and acreage, John helps investors run the numbers and judge a property’s real potential, not just its price.",
+      icon: (
+        <svg {...icon}>
+          <path d="M4 20V4M4 20h16" />
+          <path d="M8 15l3-4 3 2 5-6" />
+        </svg>
+      ),
+    },
+    {
+      title: "Contracts and negotiation",
+      body: "As broker/owner, John oversees every contract and negotiates with one goal: protecting your money, your timeline, and what matters to you.",
+      icon: (
+        <svg {...icon}>
+          <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+      ),
+    },
+  ],
+  title: "Broker/Owner · Get It Sold Realty",
+  pill: { label: "U.S. Marine Corps veteran", icon: "M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" },
+  stats: [
+    { value: "USMC", label: "Marine Corps veteran" },
+    { value: TEAM_YEARS, label: "years combined with Irma" },
+  ],
+  glance: [
+    "Broker/Owner of Get It Sold Realty",
+    "Veteran-owned brokerage",
+    "Homebuilder",
+    "Real estate investor",
+    "Renovation and remodeling",
+    "Property condition evaluation",
+    "Contract negotiation",
+    "Investment property and land",
+    "Community outreach and recovery ministry",
+  ],
+  note: `Texas license #${site.brokerage.license}`,
+};
+
+/** A team member's story and strengths beside a profile card. `reverse` puts the card first on wide screens. */
+function PersonProfile({ p, reverse = false, className = "" }: { p: Profile; reverse?: boolean; className?: string }) {
   return (
-    <Section id="irma" className="border-t border-line">
-      <Container className="grid gap-12 lg:grid-cols-[7fr_5fr] lg:gap-14">
-        <div>
-          <Eyebrow>Meet Irma</Eyebrow>
-          <h2 className="text-[1.75rem] font-medium leading-tight sm:text-[2.75rem]">
-            Finding the right home. Creating opportunities.
-          </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed">
-            Irma Nelson has spent {IRMA_YEARS} years helping people buy and sell homes in San Antonio and the Hill
-            Country, whether that’s a first home, a next home, downsizing for retirement, or selling a property they’ve
-            owned for years. She’s an experienced agent in her own right, with her own expertise and professional
-            relationships.
-          </p>
+    <Section id={p.id} className={className}>
+      <Container className={`grid gap-12 lg:gap-14 ${reverse ? "lg:grid-cols-[5fr_7fr]" : "lg:grid-cols-[7fr_5fr]"}`}>
+        <div className={reverse ? "lg:order-last" : ""}>
+          <Eyebrow>{p.eyebrow}</Eyebrow>
+          <h2 className="text-[1.75rem] font-medium leading-tight sm:text-[2.75rem]">{p.headline}</h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed">{p.intro}</p>
 
           <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-            {IRMA_STRENGTHS.map((s, i) => (
+            {p.strengths.map((s, i) => (
               <li
                 key={s.title}
                 className="group relative flex flex-col rounded-xl border border-line bg-white p-6 transition-[border-color,box-shadow] duration-200 hover:border-blue/25 hover:shadow-[0_18px_40px_-22px_rgb(0_40_104/0.35)] sm:p-7"
@@ -168,39 +273,37 @@ export function IrmaProfile() {
           </ul>
         </div>
 
-        <aside aria-label="Irma at a glance" className="self-start lg:sticky lg:top-28">
+        <aside aria-label={`${p.first} at a glance`} className="self-start lg:sticky lg:top-28">
           <div className="overflow-hidden rounded-2xl bg-white shadow-[0_24px_60px_-30px_rgb(0_40_104/0.45)] ring-1 ring-line">
             <div className="relative bg-blue px-7 pb-7 pt-8 text-white">
               <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-red" />
               <div className="flex items-center gap-5">
-                <Portrait who="irma" size={96} className="ring-4 ring-white/90" />
+                <Portrait who={p.who} size={96} className="ring-4 ring-white/90" />
                 <div>
-                  <p className="text-sm text-white/70">Irma at a glance</p>
-                  <p className="mt-0.5 text-2xl font-medium text-white">Irma Nelson</p>
-                  <p className="mt-1 text-[13px] leading-snug text-white/75">Real Estate Agent · Buyer &amp; Seller Specialist</p>
+                  <p className="text-sm text-white/70">{p.first} at a glance</p>
+                  <p className="mt-0.5 text-2xl font-medium text-white">{p.first} Nelson</p>
+                  <p className="mt-1 text-[13px] leading-snug text-white/75">{p.title}</p>
                 </div>
               </div>
               <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-                  <path d="M4 5h16v11H9l-5 4z" />
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
+                  <path d={p.pill.icon} />
                 </svg>
-                English &amp; <span lang="es">Español</span>
+                {p.pill.label}
               </p>
             </div>
 
             <dl className="grid grid-cols-2 divide-x divide-line border-b border-line">
-              <div className="flex flex-col-reverse px-7 py-5">
-                <dt className="mt-1 text-[13px] leading-snug">years in real estate</dt>
-                <dd className="text-4xl font-medium leading-none tracking-[-0.03em] text-blue">{IRMA_YEARS}</dd>
-              </div>
-              <div className="flex flex-col-reverse px-7 py-5">
-                <dt className="mt-1 text-[13px] leading-snug">years combined with John</dt>
-                <dd className="text-4xl font-medium leading-none tracking-[-0.03em] text-blue">{TEAM_YEARS}</dd>
-              </div>
+              {p.stats.map((st) => (
+                <div key={st.label} className="flex flex-col-reverse px-7 py-5">
+                  <dt className="mt-1 text-[13px] leading-snug">{st.label}</dt>
+                  <dd className="text-4xl font-medium leading-none tracking-[-0.03em] text-blue">{st.value}</dd>
+                </div>
+              ))}
             </dl>
 
             <ul className="space-y-2.5 px-7 py-6 text-[15px] text-blue">
-              {IRMA_GLANCE.map((item) => (
+              {p.glance.map((item) => (
                 <li key={item} className="flex gap-2.5">
                   <Check />
                   {item}
@@ -209,8 +312,8 @@ export function IrmaProfile() {
             </ul>
 
             <div className="border-t border-line px-7 py-5">
-              <ButtonLink href="#contact" className="w-full">
-                Talk to Irma
+              <ButtonLink href={CONTACT_HREF} className="w-full">
+                Talk to {p.first}
               </ButtonLink>
               <p className="mt-3 text-center text-sm">
                 or call{" "}
@@ -218,12 +321,23 @@ export function IrmaProfile() {
                   {site.contact.phoneDisplay}
                 </a>
               </p>
+              {p.note && <p className="mt-2 text-center text-xs text-slate">{p.note}</p>}
             </div>
           </div>
         </aside>
       </Container>
     </Section>
   );
+}
+
+/** "Meet Irma": her story and strengths, profile card on the right. */
+export function IrmaProfile() {
+  return <PersonProfile p={IRMA} className="border-t border-line" />;
+}
+
+/** "Meet John": the same layout mirrored, profile card on the left. */
+export function JohnProfile() {
+  return <PersonProfile p={JOHN} reverse className="border-t border-line" />;
 }
 
 /** John and Irma side by side, joined by the team's combined years. */

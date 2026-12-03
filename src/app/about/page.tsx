@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { IRMA_YEARS, IrmaProfile, TeamSkills } from "@/components/AboutTeam";
+import { IRMA_YEARS, IrmaProfile, JohnProfile, TeamSkills } from "@/components/AboutTeam";
 import { AreaMap } from "@/components/AreaMap";
 import { Photo } from "@/components/Photo";
 import { Reviews } from "@/components/Reviews";
@@ -41,6 +41,13 @@ const HERO_BADGES: { label: string; icon: string; lang?: string }[] = [
   { label: "Veteran-owned", icon: "M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" },
   { label: "Se habla español", icon: "M4 5h16v11H9l-5 4z", lang: "es" },
   { label: "San Antonio, Texas", icon: "M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 7.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" },
+];
+
+const TRANSITIONS = [
+  { title: "Preparing to retire", body: "Plan the move around your next chapter.", icon: "M3 12h4l3-8 4 16 3-8h4" },
+  { title: "Moving to a smaller home", body: "Right-size without losing what matters.", icon: "M4 11l8-6 8 6M6 10v9h12v-9" },
+  { title: "An inherited property", body: "Options for a home you didn’t plan to own.", icon: "M8 7h8M8 11h8M8 15h5M6 3h12v18H6z" },
+  { title: "Helping a parent move", body: "Support for the whole family’s decision.", icon: "M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M14 16c1-1 2-1.5 3-1.5 2.5 0 5 1.8 5 4.5" },
 ];
 
 // Distinct from the homes in the mosaic above
@@ -178,6 +185,9 @@ export default function AboutPage() {
                 hands-on experience helps clients see both the opportunities and the potential challenges of a
                 property.
               </p>
+              <ArrowLink href="#john" className="mt-6">
+                More about John
+              </ArrowLink>
             </article>
             <article className="bg-white p-7 sm:p-10">
               <p className="text-sm font-medium text-red">Irma Nelson</p>
@@ -201,6 +211,8 @@ export default function AboutPage() {
       </Section>
 
       <IrmaProfile />
+
+      <JohnProfile />
 
       <TeamSkills />
 
@@ -257,72 +269,119 @@ export default function AboutPage() {
 
       {/* Life transitions */}
       <Section className="border-t border-line">
-        <Container className="grid gap-10 lg:grid-cols-[5fr_6fr] lg:gap-20">
-          <div>
+        <Container className="grid gap-12 lg:grid-cols-[5fr_6fr] lg:items-center lg:gap-16">
+          <div className="relative">
+            <Photo
+              image={site.images.transitions}
+              fallbackAlt="A San Antonio home"
+              shape="archRight"
+              sizes="(min-width: 1024px) 480px, 100vw"
+              className="aspect-[4/5] w-full sm:aspect-[4/3] lg:aspect-[4/5]"
+            />
+            <div className="absolute -bottom-6 left-4 right-4 rounded-xl bg-white p-5 shadow-[0_24px_50px_-24px_rgb(0_40_104/0.45)] ring-1 ring-line sm:left-auto sm:right-6 sm:max-w-xs lg:-right-8">
+              <p className="text-sm font-medium text-red">Our promise</p>
+              <p className="mt-1 text-lg font-medium leading-snug text-blue">Clear options. No pressure. Your pace.</p>
+            </div>
+          </div>
+          <div className="pt-6 lg:pt-0">
             <Eyebrow>Life transitions</Eyebrow>
-            <h2 className="text-[1.75rem] font-medium leading-tight sm:text-4xl">
+            <h2 className="text-[1.75rem] font-medium leading-tight sm:text-[2.75rem]">
               Helping families navigate life’s transitions.
             </h2>
-          </div>
-          <div>
-            <p className="text-lg leading-relaxed">
-              Some of the most important real estate decisions happen during life’s biggest changes. Whether you’re
-              preparing to retire, considering a smaller home, managing an inherited property, or helping a parent move
-              to a new living arrangement, these decisions are emotional as well as financial.
-            </p>
-            <p className="mt-4 leading-relaxed">
-              Our goal is to simplify the process, explain your options, and help you make informed decisions without
+            <p className="mt-5 text-lg leading-relaxed">
+              Some of the most important real estate decisions happen during life’s biggest changes. They’re emotional as
+              well as financial, so we simplify the process, explain your options, and help you decide without
               unnecessary pressure.
             </p>
-            <ArrowLink href="/senior-transitions" className="mt-6 text-[15px]">
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {TRANSITIONS.map((t) => (
+                <li key={t.title} className="flex gap-4 rounded-xl bg-cloud p-5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-blue ring-1 ring-line">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d={t.icon} />
+                    </svg>
+                  </span>
+                  <span>
+                    <span className="block font-medium text-blue">{t.title}</span>
+                    <span className="mt-0.5 block text-[14px] leading-snug">{t.body}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <ButtonLink href="/senior-transitions" variant="secondary" className="mt-8">
               Senior living &amp; life transitions
-            </ArrowLink>
+            </ButtonLink>
           </div>
         </Container>
       </Section>
 
       {/* Rooted in service */}
-      <Section id="service" className="bg-cloud">
-        <Container className="grid gap-12 lg:grid-cols-[5fr_6fr] lg:items-center lg:gap-16">
-          <Photo
-            image={militaryImage}
-            fallbackAlt="A San Antonio home"
-            shape="arch"
-            caption="Relocating to San Antonio"
-            captionOn="cloud"
-            sizes="(min-width: 1024px) 480px, 100vw"
-            className="aspect-[4/3] w-full"
-          />
-          <div>
-            <Eyebrow>Rooted in service</Eyebrow>
-            <h2 className="text-[1.75rem] font-medium leading-tight sm:text-3xl">
-              Rooted in service. Committed to our community.
-            </h2>
-            <p className="mt-4 leading-relaxed">
-              Service has always been part of our lives. John’s years as a United States Marine, and his community
-              outreach and recovery ministry, reinforced integrity, accountability, compassion, and helping others
-              through difficult seasons. Those same values guide how we work.
-            </p>
-            <p className="mt-4 leading-relaxed">
-              We believe relationships matter more than transactions, our word should mean something, and doing what’s
-              right for our clients is always good business. That includes service members, veterans, and their
-              families moving to, from, and within the San Antonio area.
-            </p>
-            <h3 className="mt-6 text-sm font-medium text-blue">For military families</h3>
-            <ul className="mt-3 divide-y divide-line border-y border-line">
-              {military.map((m) => (
-                <li key={m.title} className="grid gap-1 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
-                  <h3 className="text-base font-medium">{m.title}</h3>
-                  <p className="text-[15px] leading-relaxed">{m.body}</p>
+      <section id="service" className="relative isolate overflow-hidden bg-blue py-20 text-white lg:py-28">
+        <div aria-hidden className="absolute -right-40 -top-40 -z-10 h-[32rem] w-[32rem] rounded-full bg-white/[0.04]" />
+        <div aria-hidden className="absolute -bottom-48 -left-32 -z-10 h-[28rem] w-[28rem] rounded-full bg-red/10" />
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[6fr_5fr] lg:items-center lg:gap-16">
+            <div>
+              <p className="mb-4 flex items-center gap-3 text-sm font-medium text-white/80">
+                <span aria-hidden className="h-px w-8 bg-red-light" />
+                Rooted in service
+              </p>
+              <h2 className="text-[1.75rem] font-medium leading-tight text-white sm:text-[2.75rem]">
+                Rooted in service. Committed to our community.
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-white/80">
+                Service has always been part of our lives. John’s years as a United States Marine, and his community
+                outreach and recovery ministry, shaped how we work: our word should mean something, and doing what’s
+                right for our clients is always good business.
+              </p>
+              <ul className="mt-8 flex flex-wrap gap-2" aria-label="Our values">
+                {["Integrity", "Accountability", "Compassion", "Relationships first"].map((v) => (
+                  <li key={v} className="rounded-full border border-white/25 px-4 py-1.5 text-sm font-medium text-white">
+                    {v}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="relative">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-white/15">
+                <Image src={militaryImage.src} alt={militaryImage.alt} fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+              </div>
+              <div className="absolute -bottom-5 left-5 flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-blue shadow-[0_20px_40px_-20px_rgb(0_0_0/0.5)]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-red text-white">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
+                    <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" />
+                  </svg>
+                </span>
+                <span>
+                  <span className="block text-sm font-medium">Veteran-owned</span>
+                  <span className="block text-xs text-slate">U.S. Marine Corps veteran broker</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-16 border-t border-white/15 pt-10">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h3 className="text-2xl font-medium text-white">For military families</h3>
+                <p className="mt-1.5 text-white/75">Moving to, from, or within San Antonio on someone else’s schedule.</p>
+              </div>
+              <ButtonLink href="/veterans" variant="inverse" className="shrink-0">
+                Veterans &amp; military families
+              </ButtonLink>
+            </div>
+            <ul className="mt-8 grid gap-4 md:grid-cols-3">
+              {military.map((m, i) => (
+                <li key={m.title} className="rounded-xl bg-white/[0.06] p-6 ring-1 ring-white/10 transition-colors hover:bg-white/[0.1]">
+                  <span className="text-sm font-medium text-red-light">0{i + 1}</span>
+                  <h4 className="mt-2 text-lg font-medium text-white">{m.title}</h4>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-white/75">{m.body}</p>
                 </li>
               ))}
             </ul>
-            <ArrowLink href="/veterans" className="mt-6 text-[15px]">
-              Veterans &amp; military families
-            </ArrowLink>
           </div>
         </Container>
-      </Section>
+      </section>
 
       {/* Where we work */}
       <Section className="border-t border-line">
