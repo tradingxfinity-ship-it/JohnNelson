@@ -108,7 +108,7 @@ const TEAM = [
   },
 ];
 
-function Portrait({ who, size, className = "" }: { who: keyof typeof PORTRAITS; size: number; className?: string }) {
+export function Portrait({ who, size, className = "" }: { who: keyof typeof PORTRAITS; size: number; className?: string }) {
   const p = PORTRAITS[who];
   return (
     <Image
