@@ -98,42 +98,42 @@ export default function AboutPage() {
         <Container className="pb-10 pt-12 lg:pb-12 lg:pt-16">
           <div className="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
             <div className="max-w-xl">
-              <p className="mb-5 flex items-center gap-3 text-sm font-medium text-white/80">
+              <p className="mb-4 flex items-center gap-3 text-[13px] font-medium text-white/80">
                 <span aria-hidden className="h-px w-8 bg-red-light" />
                 The Nelson Team · Get It Sold Realty
               </p>
-              <h1 className="text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.04em] text-white sm:text-6xl lg:text-[4.75rem]">
+              <h1 className="text-[2.5rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.5rem]">
                 Meet John{" "}
                 <br />
                 <span className="text-red-light">&amp;</span> Irma Nelson.
               </h1>
-              <p className="mt-6 text-lg leading-relaxed text-white/80 sm:text-xl">
+              <p className="mt-5 text-base leading-relaxed text-white/80 sm:text-[17px]">
                 Buying or selling a home is a major life decision. We’re a husband-and-wife team serving San Antonio and
                 the Hill Country, and we treat every client with the care and respect they deserve.
               </p>
-              <p className="mt-5 border-l-2 border-red-light pl-4 text-lg font-medium text-white">
+              <p className="mt-4 border-l-2 border-red-light pl-3.5 text-[15px] font-medium text-white sm:text-base">
                 Our philosophy is simple: your goals come first.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <ButtonLink href={CONTACT_HREF} variant="inverse">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <ButtonLink href={CONTACT_HREF} variant="inverse" className="min-h-11! px-5! text-[15px]!">
                   Talk to John and Irma
                 </ButtonLink>
                 <ButtonLink
                   href="/portfolio"
                   variant="secondary"
-                  className="border-white/40! bg-transparent! text-white! hover:bg-white/10!"
+                  className="min-h-11! border-white/40! bg-transparent! px-5! text-[15px]! text-white! hover:bg-white/10!"
                 >
                   See homes we’ve sold
                 </ButtonLink>
               </div>
-              <ul className="mt-8 flex flex-wrap gap-2">
+              <ul className="mt-6 flex flex-wrap gap-2">
                 {HERO_BADGES.map((badge) => (
                   <li
                     key={badge.label}
                     lang={badge.lang}
-                    className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-sm font-medium text-white ring-1 ring-white/15"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[13px] font-medium text-white ring-1 ring-white/15"
                   >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="text-red-light">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="text-red-light">
                       <path d={badge.icon} />
                     </svg>
                     {badge.label}
