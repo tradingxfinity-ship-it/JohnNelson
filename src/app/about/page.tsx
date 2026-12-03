@@ -91,23 +91,72 @@ export default function AboutPage() {
   return (
     <>
       {/* Intro */}
-      <section className="pb-16 pt-10 lg:pb-24 lg:pt-16">
-        <Container className="grid items-center gap-10 lg:grid-cols-[6fr_5fr] lg:gap-16">
-          <div>
-            <Eyebrow>The Nelson Team · Get It Sold Realty</Eyebrow>
-            <h1 className="text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[4.5rem]">
-              Meet John &amp; Irma Nelson.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
-              Buying or selling a home is more than a transaction. It’s a major life decision: a new beginning, an
-              important investment, or the close of a meaningful chapter. We’re a husband-and-wife team serving San
-              Antonio and the surrounding communities, and we treat every client with the care and respect they
-              deserve.
+      <section className="relative isolate overflow-hidden bg-blue text-white">
+        {/* Photo: full height on the right on wide screens, on top on phones; fades into the blue */}
+        <div className="relative aspect-[5/4] w-full sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[54%]">
+          {site.images.team && (
+            <Image
+              src={site.images.team.src}
+              alt={site.images.team.alt}
+              fill
+              priority
+              sizes="(min-width: 1024px) 54vw, 100vw"
+              className="object-cover object-[38%_30%]"
+            />
+          )}
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-blue lg:bg-gradient-to-r lg:from-blue lg:from-0% lg:via-blue/0 lg:via-22% lg:to-transparent" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-blue to-transparent lg:block" />
+
+          {/* Name tags */}
+          <div className="absolute bottom-[22%] left-[6%] hidden items-center gap-3 rounded-full bg-white/95 py-1.5 pl-1.5 pr-4 text-blue shadow-[0_16px_40px_-16px_rgb(0_0_0/0.6)] backdrop-blur lg:flex">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red text-white">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
+                <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" />
+              </svg>
+            </span>
+            <span className="leading-tight">
+              <span className="block text-sm font-medium">John Nelson</span>
+              <span className="block text-xs text-slate">Broker/Owner · USMC veteran</span>
+            </span>
+          </div>
+          <div className="absolute right-[7%] top-[16%] hidden items-center gap-3 rounded-full bg-white/95 py-1.5 pl-1.5 pr-4 text-blue shadow-[0_16px_40px_-16px_rgb(0_0_0/0.6)] backdrop-blur lg:flex">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue text-white">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
+                <path d="M4 5h16v11H9l-5 4z" />
+              </svg>
+            </span>
+            <span className="leading-tight">
+              <span className="block text-sm font-medium">Irma Nelson</span>
+              <span className="block text-xs text-slate">Agent · English &amp; Español</span>
+            </span>
+          </div>
+        </div>
+
+        <div aria-hidden className="absolute -left-40 top-1/3 -z-10 h-[28rem] w-[28rem] rounded-full bg-white/[0.03]" />
+
+        <Container className="relative -mt-16 pb-12 sm:-mt-24 lg:mt-0 lg:flex lg:min-h-[700px] lg:flex-col lg:justify-between lg:pb-10 lg:pt-20">
+          <div className="max-w-xl lg:max-w-[50%] lg:pr-4">
+            <p className="mb-5 flex items-center gap-3 text-sm font-medium text-white/80">
+              <span aria-hidden className="h-px w-8 bg-red-light" />
+              The Nelson Team · Get It Sold Realty
             </p>
-            <p className="mt-4 max-w-xl text-lg font-medium text-blue">Our philosophy is simple: your goals come first.</p>
+            <h1 className="text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.04em] text-white sm:text-6xl lg:text-[5.25rem]">
+              Meet John{" "}
+              <br />
+              <span className="text-red-light">&amp;</span> Irma Nelson.
+            </h1>
+            <p className="mt-6 text-lg leading-relaxed text-white/80 sm:text-xl">
+              Buying or selling a home is a major life decision. We’re a husband-and-wife team serving San Antonio and
+              the Hill Country, and we treat every client with the care and respect they deserve.
+            </p>
+            <p className="mt-5 border-l-2 border-red-light pl-4 text-lg font-medium text-white">
+              Our philosophy is simple: your goals come first.
+            </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href={CONTACT_HREF}>Talk to John and Irma</ButtonLink>
-              <ButtonLink href="/portfolio" variant="secondary">
+              <ButtonLink href={CONTACT_HREF} variant="inverse">
+                Talk to John and Irma
+              </ButtonLink>
+              <ButtonLink href="/portfolio" variant="secondary" className="border-white/40! bg-transparent! text-white! hover:bg-white/10!">
                 See homes we’ve sold
               </ButtonLink>
             </div>
@@ -116,9 +165,9 @@ export default function AboutPage() {
                 <li
                   key={b.label}
                   lang={b.lang}
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-sm font-medium text-blue"
+                  className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-sm font-medium text-white ring-1 ring-white/15"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="text-red">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="text-red-light">
                     <path d={b.icon} />
                   </svg>
                   {b.label}
@@ -126,34 +175,23 @@ export default function AboutPage() {
               ))}
             </ul>
           </div>
-          <Photo
-            image={site.images.team}
-            fallbackAlt="John and Irma Nelson"
-            shape="archRight"
-            caption="John and Irma Nelson"
-            priority
-            sizes="(min-width: 1248px) 520px, (min-width: 1024px) 42vw, 100vw"
-            className="aspect-[5/4] w-full"
-          />
-        </Container>
-      </section>
 
-      {/* Numbers */}
-      <section aria-label="By the numbers" className="bg-blue">
-        <Container>
-          <dl className="grid grid-cols-2 lg:grid-cols-4">
+          {/* Track record */}
+          <dl aria-label="By the numbers" className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/15 ring-1 ring-white/15 backdrop-blur-sm lg:mt-14 lg:grid-cols-4">
             {[
               ...site.stats,
               { value: site.zillow.rating, label: `Zillow rating, ${site.zillow.reviewCount} reviews` },
             ].map((s, i) => (
-              <div
-                key={s.label}
-                className={`flex flex-col-reverse gap-1 border-white/15 py-8 lg:py-10 ${
-                  i % 2 === 1 ? "border-l pl-6 lg:pl-10" : "pr-6 lg:pr-10"
-                } ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l lg:pl-10" : ""}`}
-              >
-                <dt className="text-[15px] text-white/70">{s.label}</dt>
-                <dd className="text-4xl font-medium tracking-[-0.03em] text-white lg:text-5xl">{s.value}</dd>
+              <div key={s.label} className="flex flex-col-reverse gap-1 bg-blue/85 px-5 py-5 sm:px-7 sm:py-6">
+                <dt className="text-[13px] text-white/70 sm:text-sm">{s.label}</dt>
+                <dd className="flex items-center gap-2 text-3xl font-medium tracking-[-0.03em] text-white sm:text-4xl">
+                  {s.value}
+                  {i === 3 && (
+                    <span aria-hidden className="text-base text-red-light">
+                      ★★★★★
+                    </span>
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
