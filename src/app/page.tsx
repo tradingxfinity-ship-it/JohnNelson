@@ -114,13 +114,13 @@ export default function Home() {
       <StatsStrip />
 
       {/* Services */}
-      <Section>
+      <Section className="py-16! lg:py-20!">
         <Container>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <Eyebrow>Our services</Eyebrow>
-              <h2 className="text-[1.75rem] font-medium leading-tight sm:text-[2.5rem]">How can we help?</h2>
-              <p className="mt-4 text-lg leading-relaxed">
+              <h2 className="text-[1.75rem] font-medium leading-tight sm:text-3xl lg:text-[2.125rem]">How can we help?</h2>
+              <p className="mt-3 text-base leading-relaxed sm:text-[17px]">
                 Buying, selling, renting, building, or investing: one team for every kind of move.
               </p>
             </div>
@@ -129,12 +129,12 @@ export default function Home() {
             </ArrowLink>
           </div>
 
-          <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {pillars.map((p, i) => {
               const look = PILLAR_LOOKS[i];
               if (i === 0) {
                 return (
-                  <li key={p.title} className="group relative isolate flex min-h-[420px] overflow-hidden rounded-2xl md:col-span-2">
+                  <li key={p.title} className="group relative isolate flex min-h-[340px] overflow-hidden rounded-2xl md:col-span-2">
                     <Image
                       src={look.image}
                       alt=""
@@ -143,12 +143,12 @@ export default function Home() {
                       className="-z-20 object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                     <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-blue via-blue/70 to-blue/10 lg:bg-gradient-to-r lg:from-blue lg:via-blue/75 lg:to-transparent" />
-                    <div className="mt-auto max-w-md p-7 text-white sm:p-9 lg:my-auto">
+                    <div className="mt-auto max-w-md p-6 text-white sm:p-8 lg:my-auto">
                       <span className="flex h-11 w-11 items-center justify-center rounded-full bg-red text-white">
                         <Icon name={look.icon} />
                       </span>
-                      <h3 className="mt-5 text-[1.75rem] font-medium leading-tight text-white sm:text-3xl">{p.title}</h3>
-                      <p className="mt-3 leading-relaxed text-white/85">{p.body}</p>
+                      <h3 className="mt-4 text-2xl font-medium leading-tight text-white">{p.title}</h3>
+                      <p className="mt-2.5 text-[15px] leading-relaxed text-white/85">{p.body}</p>
                       <ul className="mt-6 flex flex-wrap gap-2">
                         {p.links.map((l) => (
                           <li key={l.href}>
@@ -170,7 +170,7 @@ export default function Home() {
                   key={p.title}
                   className="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-line transition-shadow duration-200 hover:shadow-[0_24px_50px_-28px_rgb(0_40_104/0.45)]"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden">
+                  <div className="relative aspect-[2/1] overflow-hidden">
                     <Image
                       src={look.image}
                       alt=""
@@ -186,8 +186,8 @@ export default function Home() {
                     <span className="absolute -top-6 left-6 flex h-12 w-12 items-center justify-center rounded-full bg-blue text-white ring-4 ring-white">
                       <Icon name={look.icon} />
                     </span>
-                    <h3 className="text-xl font-medium leading-snug">{p.title}</h3>
-                    <p className="mt-2 flex-1 text-[15px] leading-relaxed">{p.body}</p>
+                    <h3 className="text-lg font-medium leading-snug">{p.title}</h3>
+                    <p className="mt-1.5 flex-1 text-[14px] leading-relaxed">{p.body}</p>
                     <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
                       {p.links.map((l) => (
                         <ArrowLink key={l.href} href={l.href} className="text-sm">
@@ -233,7 +233,7 @@ export default function Home() {
       </Section>
 
       {/* Why work with us */}
-      <section className="relative isolate overflow-hidden bg-blue py-20 text-white lg:py-28">
+      <section className="relative isolate overflow-hidden bg-blue py-16 text-white lg:py-20">
         <div aria-hidden className="absolute -right-40 -top-40 -z-10 h-[32rem] w-[32rem] rounded-full bg-white/[0.04]" />
         <div aria-hidden className="absolute -bottom-48 -left-32 -z-10 h-[28rem] w-[28rem] rounded-full bg-red/10" />
         <Container className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
@@ -242,10 +242,10 @@ export default function Home() {
               <span aria-hidden className="h-px w-8 bg-red-light" />
               Why the Nelson Team
             </p>
-            <h2 className="text-[1.75rem] font-medium leading-tight text-white sm:text-[2.5rem]">
+            <h2 className="text-[1.75rem] font-medium leading-tight text-white sm:text-3xl lg:text-[2.125rem]">
               Experience beyond the real estate contract.
             </h2>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-white/80">
+            <p className="mt-4 max-w-md text-base leading-relaxed text-white/80 sm:text-[17px]">
               Buying or selling is a big financial decision. It helps to work with people who understand how homes are
               built, what repairs really cost, and what makes a property a good investment.
             </p>
@@ -276,13 +276,13 @@ export default function Home() {
             {differentiators.map((d) => (
               <li
                 key={d.title}
-                className="group rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10 transition-colors hover:bg-white/[0.1] sm:p-7"
+                className="group rounded-2xl bg-white/[0.06] p-5 ring-1 ring-white/10 transition-colors hover:bg-white/[0.1] sm:p-6"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-red-light/15 text-red-light transition-colors group-hover:bg-red group-hover:text-white">
                   <Icon name={d.icon} />
                 </span>
-                <h3 className="mt-5 text-lg font-medium text-white">{d.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/75">{d.body}</p>
+                <h3 className="mt-4 text-base font-medium text-white">{d.title}</h3>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-white/75">{d.body}</p>
               </li>
             ))}
           </ul>
@@ -292,7 +292,7 @@ export default function Home() {
       <Listings />
 
       {/* Senior living and life transitions */}
-      <Section className="bg-cloud">
+      <Section className="bg-cloud py-16! lg:py-20!">
         <Container className="grid gap-12 lg:grid-cols-[5fr_6fr] lg:items-center lg:gap-16">
           <div className="relative">
             <Photo
@@ -300,34 +300,34 @@ export default function Home() {
               fallbackAlt="A single-story family home"
               shape="archRight"
               sizes="(min-width: 1024px) 480px, 100vw"
-              className="aspect-[4/5] w-full sm:aspect-[4/3] lg:aspect-[4/5]"
+              className="aspect-[4/3] w-full"
             />
-            <div className="absolute -bottom-6 left-4 right-4 rounded-xl bg-white p-5 shadow-[0_24px_50px_-24px_rgb(0_40_104/0.45)] ring-1 ring-line sm:left-auto sm:right-6 sm:max-w-xs lg:-right-8">
+            <div className="absolute -bottom-5 left-4 right-4 rounded-xl bg-white p-4 shadow-[0_24px_50px_-24px_rgb(0_40_104/0.45)] ring-1 ring-line sm:left-auto sm:right-6 sm:max-w-xs lg:-right-8">
               <p className="text-sm font-medium text-red">Our promise</p>
-              <p className="mt-1 text-lg font-medium leading-snug text-blue">Clear options. No pressure. Your pace.</p>
+              <p className="mt-0.5 text-base font-medium leading-snug text-blue">Clear options. No pressure. Your pace.</p>
             </div>
           </div>
           <div className="pt-6 lg:pt-0">
             <Eyebrow>Senior living &amp; life transitions</Eyebrow>
-            <h2 className="text-[1.75rem] font-medium leading-tight sm:text-[2.5rem]">Help with the moves that matter most.</h2>
-            <p className="mt-5 text-lg leading-relaxed">
+            <h2 className="text-[1.75rem] font-medium leading-tight sm:text-3xl lg:text-[2.125rem]">Help with the moves that matter most.</h2>
+            <p className="mt-4 text-base leading-relaxed sm:text-[17px]">
               Preparing to retire, moving to a smaller home, managing an inherited property, or helping a parent move:
               these decisions are emotional as well as financial. We explain your options and help you decide.
             </p>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
               {TRANSITIONS.map((t) => (
-                <li key={t.title} className="flex gap-4 rounded-xl bg-white p-5 ring-1 ring-line">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue/[0.06] text-blue">
-                    <Icon name={t.icon} size={20} />
+                <li key={t.title} className="flex gap-3 rounded-xl bg-white p-3.5 ring-1 ring-line">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue/[0.06] text-blue">
+                    <Icon name={t.icon} size={18} />
                   </span>
                   <span>
-                    <span className="block font-medium text-blue">{t.title}</span>
-                    <span className="mt-0.5 block text-[14px] leading-snug">{t.body}</span>
+                    <span className="block text-[15px] font-medium text-blue">{t.title}</span>
+                    <span className="mt-0.5 block text-[13px] leading-snug">{t.body}</span>
                   </span>
                 </li>
               ))}
             </ul>
-            <ButtonLink href="/senior-transitions" variant="secondary" className="mt-8">
+            <ButtonLink href="/senior-transitions" variant="secondary" className="mt-6 min-h-11!">
               How we help with life transitions
             </ButtonLink>
           </div>
@@ -339,39 +339,39 @@ export default function Home() {
       <SoldGallery />
 
       {/* Military families and veterans */}
-      <Section className="bg-cloud">
+      <Section className="bg-cloud py-16! lg:py-20!">
         <Container className="grid gap-12 lg:grid-cols-[6fr_5fr] lg:items-center lg:gap-16">
           <div>
             <Eyebrow>Military families and veterans</Eyebrow>
-            <h2 className="text-[1.75rem] font-medium leading-tight sm:text-[2.5rem]">
+            <h2 className="text-[1.75rem] font-medium leading-tight sm:text-3xl lg:text-[2.125rem]">
               Real estate guidance for military families and veterans.
             </h2>
-            <p className="mt-5 text-lg leading-relaxed">
+            <p className="mt-4 text-base leading-relaxed sm:text-[17px]">
               Get It Sold Realty is veteran-owned: John is a United States Marine Corps veteran. John and Irma help
               service members, veterans, and their families buy, sell, or rent with a clear plan for the move ahead.
             </p>
-            <ul className="mt-8 space-y-3">
+            <ul className="mt-6 space-y-2.5">
               {militaryPoints.map((p) => (
-                <li key={p.title} className="flex gap-4 rounded-xl bg-white p-5 ring-1 ring-line">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue text-white">
-                    <Icon name={p.icon} size={20} />
+                <li key={p.title} className="flex gap-3 rounded-xl bg-white p-3.5 ring-1 ring-line">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue text-white">
+                    <Icon name={p.icon} size={18} />
                   </span>
                   <span>
-                    <span className="block text-lg font-medium text-blue">{p.title}</span>
-                    <span className="mt-1 block text-[15px] leading-relaxed">{p.body}</span>
+                    <span className="block text-[15px] font-medium text-blue">{p.title}</span>
+                    <span className="mt-0.5 block text-[13px] leading-snug">{p.body}</span>
                   </span>
                 </li>
               ))}
             </ul>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/veterans">Veterans &amp; military families</ButtonLink>
-              <ButtonLink href="/buy#contact" variant="secondary">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/veterans" className="min-h-11!">Veterans &amp; military families</ButtonLink>
+              <ButtonLink href="/buy#contact" variant="secondary" className="min-h-11!">
                 Plan my move
               </ButtonLink>
             </div>
           </div>
           <div className="relative">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[4/3] lg:aspect-[4/5]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
               <Image
                 src="/images/portfolio/29.webp"
                 alt="Two-story brick home with a two-car garage in San Antonio"
@@ -380,18 +380,18 @@ export default function Home() {
                 className="object-cover"
               />
             </div>
-            <div className="absolute -bottom-6 left-4 right-4 rounded-xl bg-white p-5 shadow-[0_24px_50px_-24px_rgb(0_40_104/0.45)] ring-1 ring-line sm:left-6 sm:right-auto sm:max-w-sm">
+            <div className="absolute -bottom-5 left-4 right-4 rounded-xl bg-white p-4 shadow-[0_24px_50px_-24px_rgb(0_40_104/0.45)] ring-1 ring-line sm:left-5 sm:right-auto sm:max-w-xs">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-red text-white">
-                  <Icon name="shield" size={20} />
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-red text-white">
+                  <Icon name="shield" size={18} />
                 </span>
                 <span>
-                  <span className="block font-medium text-blue">Veteran-owned</span>
-                  <span className="block text-sm">U.S. Marine Corps veteran broker</span>
+                  <span className="block text-[15px] font-medium text-blue">Veteran-owned</span>
+                  <span className="block text-[13px]">U.S. Marine Corps veteran broker</span>
                 </span>
               </div>
-              <p className="mt-4 text-xs font-medium uppercase tracking-[0.14em] text-red">Serving families near</p>
-              <ul className="mt-2 flex flex-wrap gap-1.5 text-[13px] text-blue">
+              <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.14em] text-red">Serving families near</p>
+              <ul className="mt-2 flex flex-wrap gap-1 text-xs text-blue">
                 {["Fort Sam Houston", "Lackland", "Randolph", "Camp Bullis"].map((b) => (
                   <li key={b} className="rounded-full bg-cloud px-2.5 py-1">
                     {b}
