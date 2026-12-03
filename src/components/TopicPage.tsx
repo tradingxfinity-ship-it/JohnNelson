@@ -94,21 +94,57 @@ export function TopicGrid({
   );
 }
 
-/** Numbered steps on an off-white band. */
-export function TopicSteps({ headline, steps }: { headline: string; steps: Topic[] }) {
+/**
+ * Numbered steps on an off-white band, drawn as a connected timeline: numbered
+ * markers joined by a line (across on wide screens, down the side on phones),
+ * each with its step on a white card. An optional action closes the section.
+ */
+export function TopicSteps({
+  headline,
+  steps,
+  intro,
+  cta,
+}: {
+  headline: string;
+  steps: Topic[];
+  intro?: string;
+  cta?: { href: string; label: string; note?: ReactNode };
+}) {
   return (
     <Section className="bg-cloud">
       <Container>
-        <h2 className="max-w-xl text-[1.75rem] font-medium leading-tight sm:text-3xl">{headline}</h2>
-        <ol className="mt-10 grid gap-10 md:grid-cols-3">
+        <div className="max-w-2xl">
+          <Eyebrow>Step by step</Eyebrow>
+          <h2 className="text-[1.75rem] font-medium leading-tight sm:text-4xl">{headline}</h2>
+          {intro && <p className="mt-4 leading-relaxed">{intro}</p>}
+        </div>
+        <ol className="relative mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
           {steps.map((step, i) => (
-            <li key={step.title} className="border-t border-red pt-6">
-              <span className="text-sm font-medium text-red">0{i + 1}</span>
-              <h3 className="mt-3 text-xl font-medium">{step.title}</h3>
-              <p className="mt-3 leading-relaxed">{step.body}</p>
+            <li key={step.title} className="relative grid grid-cols-[3.5rem_1fr] gap-x-5 md:flex md:flex-col">
+              {/* Line to the next step: down the side on phones, across on wide screens */}
+              {i < steps.length - 1 && (
+                <span
+                  aria-hidden
+                  className="absolute left-7 top-14 h-[calc(100%-3.5rem+2rem)] w-px bg-red/35 md:left-14 md:top-7 md:h-px md:w-[calc(100%-3.5rem+1.5rem)]"
+                />
+              )}
+              <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-blue text-lg font-semibold text-white ring-8 ring-cloud">
+                {i + 1}
+              </span>
+              <div className="rounded-xl bg-white p-6 shadow-[0_1px_2px_rgb(0_40_104/0.06)] ring-1 ring-line md:mt-6 md:flex-1 md:p-7">
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-red">Step {i + 1}</p>
+                <h3 className="mt-2 text-xl font-medium">{step.title}</h3>
+                <p className="mt-2.5 leading-relaxed">{step.body}</p>
+              </div>
             </li>
           ))}
         </ol>
+        {cta && (
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
+            {cta.note && <p className="text-[15px]">{cta.note}</p>}
+          </div>
+        )}
       </Container>
     </Section>
   );
