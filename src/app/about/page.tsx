@@ -92,100 +92,115 @@ export default function AboutPage() {
     <>
       {/* Intro */}
       <section className="relative isolate overflow-hidden bg-blue text-white">
-        {/* Photo: full height on the right on wide screens, on top on phones; fades into the blue */}
-        <div className="relative aspect-[5/4] w-full sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[54%]">
-          {site.images.team && (
-            <Image
-              src={site.images.team.src}
-              alt={site.images.team.alt}
-              fill
-              priority
-              sizes="(min-width: 1024px) 54vw, 100vw"
-              className="object-cover object-[38%_30%]"
-            />
-          )}
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-blue lg:bg-gradient-to-r lg:from-blue lg:from-0% lg:via-blue/0 lg:via-22% lg:to-transparent" />
-          <div aria-hidden className="absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-blue to-transparent lg:block" />
+        <div aria-hidden className="absolute -left-40 top-1/4 -z-10 h-[28rem] w-[28rem] rounded-full bg-white/[0.03]" />
+        <div aria-hidden className="absolute -right-24 -top-24 -z-10 h-[30rem] w-[30rem] rounded-full bg-red/10 blur-3xl" />
 
-          {/* Name tags */}
-          <div className="absolute bottom-[22%] left-[6%] hidden items-center gap-3 rounded-full bg-white/95 py-1.5 pl-1.5 pr-4 text-blue shadow-[0_16px_40px_-16px_rgb(0_0_0/0.6)] backdrop-blur lg:flex">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red text-white">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
-                <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" />
-              </svg>
-            </span>
-            <span className="leading-tight">
-              <span className="block text-sm font-medium">John Nelson</span>
-              <span className="block text-xs text-slate">Broker/Owner · USMC veteran</span>
-            </span>
-          </div>
-          <div className="absolute right-[7%] top-[16%] hidden items-center gap-3 rounded-full bg-white/95 py-1.5 pl-1.5 pr-4 text-blue shadow-[0_16px_40px_-16px_rgb(0_0_0/0.6)] backdrop-blur lg:flex">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue text-white">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
-                <path d="M4 5h16v11H9l-5 4z" />
-              </svg>
-            </span>
-            <span className="leading-tight">
-              <span className="block text-sm font-medium">Irma Nelson</span>
-              <span className="block text-xs text-slate">Agent · English &amp; Español</span>
-            </span>
-          </div>
-        </div>
-
-        <div aria-hidden className="absolute -left-40 top-1/3 -z-10 h-[28rem] w-[28rem] rounded-full bg-white/[0.03]" />
-
-        <Container className="relative -mt-16 pb-12 sm:-mt-24 lg:mt-0 lg:flex lg:min-h-[700px] lg:flex-col lg:justify-between lg:pb-10 lg:pt-20">
-          <div className="max-w-xl lg:max-w-[50%] lg:pr-4">
-            <p className="mb-5 flex items-center gap-3 text-sm font-medium text-white/80">
-              <span aria-hidden className="h-px w-8 bg-red-light" />
-              The Nelson Team · Get It Sold Realty
-            </p>
-            <h1 className="text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.04em] text-white sm:text-6xl lg:text-[5.25rem]">
-              Meet John{" "}
-              <br />
-              <span className="text-red-light">&amp;</span> Irma Nelson.
-            </h1>
-            <p className="mt-6 text-lg leading-relaxed text-white/80 sm:text-xl">
-              Buying or selling a home is a major life decision. We’re a husband-and-wife team serving San Antonio and
-              the Hill Country, and we treat every client with the care and respect they deserve.
-            </p>
-            <p className="mt-5 border-l-2 border-red-light pl-4 text-lg font-medium text-white">
-              Our philosophy is simple: your goals come first.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href={CONTACT_HREF} variant="inverse">
-                Talk to John and Irma
-              </ButtonLink>
-              <ButtonLink href="/portfolio" variant="secondary" className="border-white/40! bg-transparent! text-white! hover:bg-white/10!">
-                See homes we’ve sold
-              </ButtonLink>
-            </div>
-            <ul className="mt-8 flex flex-wrap gap-2">
-              {HERO_BADGES.map((b) => (
-                <li
-                  key={b.label}
-                  lang={b.lang}
-                  className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-sm font-medium text-white ring-1 ring-white/15"
+        <Container className="pb-10 pt-12 lg:pb-12 lg:pt-16">
+          <div className="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
+            <div className="max-w-xl">
+              <p className="mb-5 flex items-center gap-3 text-sm font-medium text-white/80">
+                <span aria-hidden className="h-px w-8 bg-red-light" />
+                The Nelson Team · Get It Sold Realty
+              </p>
+              <h1 className="text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.04em] text-white sm:text-6xl lg:text-[4.75rem]">
+                Meet John{" "}
+                <br />
+                <span className="text-red-light">&amp;</span> Irma Nelson.
+              </h1>
+              <p className="mt-6 text-lg leading-relaxed text-white/80 sm:text-xl">
+                Buying or selling a home is a major life decision. We’re a husband-and-wife team serving San Antonio and
+                the Hill Country, and we treat every client with the care and respect they deserve.
+              </p>
+              <p className="mt-5 border-l-2 border-red-light pl-4 text-lg font-medium text-white">
+                Our philosophy is simple: your goals come first.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <ButtonLink href={CONTACT_HREF} variant="inverse">
+                  Talk to John and Irma
+                </ButtonLink>
+                <ButtonLink
+                  href="/portfolio"
+                  variant="secondary"
+                  className="border-white/40! bg-transparent! text-white! hover:bg-white/10!"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="text-red-light">
-                    <path d={b.icon} />
-                  </svg>
-                  {b.label}
-                </li>
-              ))}
-            </ul>
+                  See homes we’ve sold
+                </ButtonLink>
+              </div>
+              <ul className="mt-8 flex flex-wrap gap-2">
+                {HERO_BADGES.map((badge) => (
+                  <li
+                    key={badge.label}
+                    lang={badge.lang}
+                    className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-sm font-medium text-white ring-1 ring-white/15"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="text-red-light">
+                      <path d={badge.icon} />
+                    </svg>
+                    {badge.label}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Photo: shown near its real size (the original is 800px wide) so it stays sharp; nothing laid over the faces */}
+            <figure className="relative mx-auto w-full max-w-[520px] sm:px-6 sm:pb-8 lg:mx-0 lg:w-[480px] xl:w-[520px]">
+              <div aria-hidden className="absolute inset-x-2 bottom-0 top-8 hidden rounded-[2rem] border-2 border-red-light/50 sm:block" />
+              {site.images.team && (
+                <div className="relative overflow-hidden rounded-[1.75rem] bg-[#2a2d33] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)] ring-1 ring-white/15">
+                  <Image
+                    src={site.images.team.src}
+                    alt={site.images.team.alt}
+                    width={site.images.team.width}
+                    height={site.images.team.height}
+                    priority
+                    quality={90}
+                    sizes="(min-width: 1280px) 520px, (min-width: 1024px) 480px, (min-width: 640px) 520px, 100vw"
+                    className="h-auto w-full"
+                  />
+                </div>
+              )}
+
+              {/* Name tags sit on the frame's edges, clear of their faces */}
+              <figcaption className="mt-4 flex flex-wrap gap-2 sm:contents">
+                <span className="flex items-center sm:absolute sm:-left-3 sm:bottom-0 gap-3 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-blue shadow-[0_16px_40px_-16px_rgb(0_0_0/0.6)]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red text-white">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
+                      <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" />
+                    </svg>
+                  </span>
+                  <span className="leading-tight">
+                    <span className="block text-sm font-medium">John Nelson</span>
+                    <span className="block text-xs text-slate">Broker/Owner · USMC veteran</span>
+                  </span>
+                </span>
+                <span className="flex items-center sm:absolute sm:-right-3 sm:bottom-0 gap-3 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-blue shadow-[0_16px_40px_-16px_rgb(0_0_0/0.6)]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue text-white">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
+                      <path d="M4 5h16v11H9l-5 4z" />
+                    </svg>
+                  </span>
+                  <span className="leading-tight">
+                    <span className="block text-sm font-medium">Irma Nelson</span>
+                    <span className="block text-xs text-slate">Agent · English &amp; Español</span>
+                  </span>
+                </span>
+              </figcaption>
+            </figure>
           </div>
 
           {/* Track record */}
-          <dl aria-label="By the numbers" className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/15 ring-1 ring-white/15 backdrop-blur-sm lg:mt-14 lg:grid-cols-4">
+          <dl
+            aria-label="By the numbers"
+            className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/15 ring-1 ring-white/15 lg:mt-16 lg:grid-cols-4"
+          >
             {[
               ...site.stats,
               { value: site.zillow.rating, label: `Zillow rating, ${site.zillow.reviewCount} reviews` },
-            ].map((s, i) => (
-              <div key={s.label} className="flex flex-col-reverse gap-1 bg-blue/85 px-5 py-5 sm:px-7 sm:py-6">
-                <dt className="text-[13px] text-white/70 sm:text-sm">{s.label}</dt>
+            ].map((stat, i) => (
+              <div key={stat.label} className="flex flex-col-reverse gap-1 bg-blue px-5 py-5 sm:px-7 sm:py-6">
+                <dt className="text-[13px] text-white/70 sm:text-sm">{stat.label}</dt>
                 <dd className="flex items-center gap-2 text-3xl font-medium tracking-[-0.03em] text-white sm:text-4xl">
-                  {s.value}
+                  {stat.value}
                   {i === 3 && (
                     <span aria-hidden className="text-base text-red-light">
                       ★★★★★
