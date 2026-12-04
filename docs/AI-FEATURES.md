@@ -71,6 +71,15 @@ These can be added once Phases 1 and 2 are running well:
 
 ---
 
+## LERA MLS AI policy (important)
+
+LERA's MLS Rules (section 18.4 and Appendix A, 2026) restrict AI use with MLS data. A violation is a **$15,000 fine and suspension of the listings feed**.
+
+- None of these features may send **LERA listing data** (listings, photos, prices, remarks, or the feed itself) to the AI without LERA's prior written approval and an enterprise agreement.
+- The instant reply and lead summaries use only **the visitor's own message** and **the team's own content**. They may link to the site's search pages, but they do not read or quote MLS listings.
+- Ideas that would use MLS data (AI-written listing descriptions from feed data, AI replies recommending specific listings, a chat assistant that searches listings) need LERA's approval first.
+- Every AI output stays under human review, with an AI disclosure where required.
+
 ## Safeguards built in
 
 - **A human stays in charge:** apart from the first instant reply, nothing is sent to a client without Irma's or John's approval.

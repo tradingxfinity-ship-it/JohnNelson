@@ -66,22 +66,31 @@ SEO work on the site:
 - **Chosen approach: our own search pages** on LERA's web feed (RESO format), so listings match the site's design and each gets its own page on this domain.
 
 ### LERA IDX display rules the site must follow
-From the MLS Rules (Section 18, September 2024 version) and LERA's data agreement (October 2025). Ask LERA for the current rules when access is requested.
-- Show only fields LERA allows. Never show confidential fields (showing instructions, security details, listing agreement type).
-- Active listings only. No expired or withdrawn listings. Hide any listing, or its address, if the seller opted out of internet display.
-- Choose which listings to show only by objective criteria (area, price, property type).
-- Every listing shows the **listing brokerage and listing agent**, plus the listing broker's phone or email, no smaller than the listing text.
-- Search pages show **our brokerage's name** clearly.
-- Show **LERA as the source** and its disclaimer: for consumers' personal, non-commercial use; deemed reliable but not guaranteed.
-- Every page with LERA data shows **"Copyright LERA MLS LLC"** and a notice like "Based on information from LERA MLS LLC…".
-- Refresh the data at least every **12 hours**.
-- Don't modify other agents' listings. Any added information must be clearly separated and its source labeled.
-- Don't share, export, or bulk-copy the data.
-- Turn off reviews or automated value estimates next to a listing if its seller asks.
-- Provide a phone or email for reporting errors in information we add, and fix false information.
-- No misleading co-branding on listing pages.
-- Tell LERA the site displays IDX listings and give LERA access to check it.
-- **Compliance check (December 4, 2026):** listing credit (brokerage, agent, phone) is the same size as the listing text on listing pages and cards; search cards name the listing agent; the feed shows **Active listings only** until LERA confirms Under Contract or Pending may be shown (`DISPLAY_STATUSES` in `src/lib/listings.ts`). LERA revised its MLS Rules on October 27, 2026 (leramls.com, Policies and Procedures): re-check these notes against that version.
+From LERA's MLS Rules, **Section 18, revised October 27, 2026** (leramls.com → Resources → Policies and Procedures), and LERA's IDX data agreement. Checked against the site on December 4, 2026.
+- **Statuses (18.3.9):** only expired and withdrawn listings are prohibited. The site shows Active, Under Contract, and Pending.
+- **Seller opt-outs (18.2.3):** hide a listing, or its address, when the seller withheld it from internet display. ✅ built in.
+- **Selection (18.2.4):** choose listings only by objective criteria (area, price, property type). ✅
+- **Refresh (18.2.5):** at least every 12 hours. ✅ hourly.
+- **No distribution (18.2.6, 18.2.2):** don't share, export, or make any part of the data available to anyone ($10,000 fine and feed suspension). Search engines may index the pages. ✅
+- **Our brokerage name (18.2.7):** clearly shown, in type no smaller than the median listing text. ✅ "Listings displayed by Get It Sold Realty" at 15px in the LERA notice, plus the header logo.
+- **Reviews and value estimates (18.2.8):** none next to listings. ✅
+- **Error reports (18.2.9, 18.3.13):** an email for reporting errors in information we add; correct false information. ✅ in the LERA notice.
+- **Don't modify others' listings (18.2.10):** extra information must be clearly separated and its source labeled. ✅ nothing added to listing data.
+- **Listing firm and contact (18.2.11):** every listing shows the listing firm and its phone or email, no smaller than the median listing text. Thumbnails of 200 characters or less that link to the full listing are exempt. ✅ listing pages show firm, agent, and office phone at 16px; cards show firm and agent at 15px.
+- **Listing agent (18.3.3):** ✅ on listing pages and cards.
+- **Fields (18.3.1, 18.3.2, 18.3.10):** only MLS-designated fields; never confidential fields, listing agreement type, or seller/occupant names and contact details. ✅ none requested. **Confirm our field list with LERA** (`SELECT` in `src/lib/listings.ts`).
+- **Source and disclaimer (18.3.5, 18.3.6):** LERA as the source and the personal, non-commercial use disclaimer. ✅
+- **Search results (18.3.7):** consumers can page through all results (no cap below 500 listings). ✅
+- **Co-branding (18.3.11):** nothing misleading. ✅
+- **Notify LERA (18.2.1):** tell LERA the site displays IDX and give it access to check. In progress (vendor demo December 7, 2026).
+- **Clear Cooperation (Section 2):** any listing marketed on the site (Our listings) must be in LERA MLS within one business day of public marketing ($200+ fines). Don't add office-exclusive listings to the site.
+
+### LERA AI policy (MLS Rules 18.4 and Appendix A, 2026)
+**A violation is a $15,000 fine and suspension of the data feed.** It applies to subscribers (John), vendors, and contractors (us).
+- **Don't put LERA data into AI tools** without LERA's prior written approval and an enterprise agreement: no pasting listing data, API responses, photos, or the API key into ChatGPT, Claude, or any other AI tool. That includes using an AI coding assistant to inspect real feed data. Develop and test with sample data; check real data by hand.
+- **No AI features that use MLS data** (for example, AI-written listing descriptions from feed data, or AI replies that recommend specific MLS listings) without LERA's written approval. The planned AI lead features in `docs/AI-FEATURES.md` must stay limited to the lead's own message and the team's own content.
+- **No model training** on MLS data, and keep AI output under human review, with AI disclosures where required.
+- Fair housing applies to all AI output.
 
 ### Legal and disclosures
 - **John supplies all legal details:** brokerage name (now Get It Sold Realty; he left Real Broker in November 2026) and disclosures, licenses, the filled-in TREC "Information About Brokerage Services" form, and the LERA agreements.

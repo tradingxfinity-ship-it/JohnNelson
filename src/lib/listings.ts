@@ -25,11 +25,11 @@ export * from "./listingFormat";
 const REVALIDATE_SECONDS = 60 * 60;
 
 /**
- * Statuses that may be shown. Active only, per our reading of LERA's IDX rules;
- * expired and withdrawn listings are never displayed (MLS rule 18.3.12). Add
- * "ActiveUnderContract" or "Pending" only if LERA confirms they're allowed.
+ * Statuses that may be shown. LERA's rules (revised October 27, 2026) prohibit
+ * only expired and withdrawn listings on IDX displays (rule 18.3.9), so active,
+ * under-contract, and pending listings are shown.
  */
-const DISPLAY_STATUSES = ["Active"];
+const DISPLAY_STATUSES = ["Active", "ActiveUnderContract", "Pending"];
 
 export function feedConfigured() {
   return Boolean(process.env.LERA_RESO_URL && process.env.LERA_RESO_TOKEN);

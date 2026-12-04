@@ -1,10 +1,11 @@
 import { site } from "@/content/site";
 
 /**
- * Notices LERA MLS requires on every page that shows its listing data: the MLS
- * as the source, the consumer-use disclaimer, and LERA's copyright line
- * (MLS rules 18.3.7–18.3.8; LERA data access agreement §8–9). Also names our
- * brokerage (rule 18.2.7) and where to report errors (rule 18.2.9).
+ * Notices LERA MLS requires on every page that shows its listing data (MLS
+ * Rules, revised October 27, 2026): our brokerage's name in type no smaller
+ * than the listing data (18.2.7), the MLS as the source (18.3.5), the
+ * consumer-use disclaimer (18.3.6), where to report errors in information we
+ * add (18.2.9, 18.3.13), and LERA's copyright line (data agreement).
  */
 export function ListingNotice({ fetchedAt }: { fetchedAt?: string }) {
   const updated = fetchedAt
@@ -12,6 +13,9 @@ export function ListingNotice({ fetchedAt }: { fetchedAt?: string }) {
     : null;
   return (
     <div className="mt-14 space-y-2 border-t border-line pt-6 text-xs leading-relaxed text-slate">
+      <p className="text-[15px] font-medium text-blue">
+        Listings displayed by {site.brokerage.name} ({site.brokerage.team}). Listing information from LERA MLS.
+      </p>
       <p>
         Based on information from LERA MLS LLC{updated ? ` as of ${updated} (Central time)` : ""}. LERA MLS does not
         guarantee and is not in any way responsible for its accuracy. All data is provided “as is” and with all faults.
