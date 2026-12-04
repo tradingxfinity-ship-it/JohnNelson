@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { CommunityMap } from "@/components/CommunityMap";
+import type { CommunityPin } from "@/components/CommunityMapClient";
 import { InquirySection } from "@/components/InquirySection";
 import { Icon, type IconName } from "@/components/Sections";
 import { ButtonLink, Container, Eyebrow, Section } from "@/components/ui";
 import { areas, publishedAreas } from "@/content/areas";
-import { getSearchPlace, placesByRegion, searchPlaces, type Region } from "@/content/searchPlaces";
+import { getSearchPlace, PLACE_COORDS, placesByRegion, REGION_COLORS, searchPlaces, type Region } from "@/content/searchPlaces";
 import { CONTACT_HREF } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -27,39 +29,53 @@ const REGION_INFO: Record<Region, { body: string; icon: IconName }> = {
   "South & Southeast": { body: "Country towns and acreage south and east of the city.", icon: "smallHome" },
 };
 
-/** Sold homes in the intro mosaic: tall, small, small, wide */
-const MOSAIC = [
-  "/images/portfolio/01.webp",
-  "/images/portfolio/22.webp",
-  "/images/portfolio/12.webp",
-  "/images/portfolio/26.webp",
-];
-
 export default function AreasPage() {
   // Until the first guide is approved, list the drafts so they can be reviewed
   const guides = publishedAreas.length ? publishedAreas : areas;
   const guideSlugs = new Set(guides.map((g) => g.slug));
   const regions = placesByRegion();
+  const pins: CommunityPin[] = searchPlaces
+    .filter((p) => PLACE_COORDS[p.slug])
+    .map((p) => ({
+      slug: p.slug,
+      name: p.name,
+      region: p.region,
+      lat: PLACE_COORDS[p.slug][0],
+      lng: PLACE_COORDS[p.slug][1],
+      guide: guideSlugs.has(p.slug),
+    }));
 
   return (
     <>
-      {/* Intro: blue hero with a mosaic of homes the team has sold */}
+      {/* Intro: the map of every community is the centerpiece */}
       <section className="relative isolate overflow-hidden bg-blue text-white">
         <div aria-hidden className="absolute -left-40 top-1/3 -z-10 h-[28rem] w-[28rem] rounded-full bg-white/[0.03]" />
         <div aria-hidden className="absolute -right-32 -top-32 -z-10 h-[30rem] w-[30rem] rounded-full bg-red/10 blur-3xl" />
-        <Container className="grid gap-10 py-12 lg:grid-cols-[6fr_5fr] lg:items-center lg:gap-14 lg:py-16">
-          <div>
+        <Container className="grid gap-8 py-10 lg:grid-cols-[4fr_7fr] lg:items-stretch lg:gap-10 lg:py-14">
+          <div className="flex flex-col lg:justify-center">
             <p className="mb-4 flex items-center gap-3 text-[13px] font-medium text-white/80">
               <span aria-hidden className="h-px w-8 bg-red-light" />
               Explore communities
             </p>
             <h1 className="text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.25rem]">
-              Explore communities around San Antonio.
+              Find your place around San Antonio.
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-[17px]">
-              From city neighborhoods to Hill Country acreage and lake homes. Read a community guide to see what John and
-              Irma check before you buy or sell there, or browse homes for sale by area.
+            <p className="mt-5 text-base leading-relaxed text-white/80 sm:text-[17px]">
+              {searchPlaces.length} communities, from city neighborhoods to Hill Country acreage and lake homes. Pick a
+              region on the map, tap a town, and see what’s for sale there.
             </p>
+            <dl className="mt-7 grid grid-cols-3 divide-x divide-white/15 rounded-2xl bg-white/[0.06] ring-1 ring-white/15">
+              {[
+                { value: String(searchPlaces.length), label: "communities" },
+                { value: String(regions.length), label: "regions" },
+                { value: String(guides.length), label: "local guides" },
+              ].map((stat) => (
+                <div key={stat.label} className="flex flex-col-reverse px-4 py-4">
+                  <dt className="mt-1 text-xs leading-snug text-white/70 sm:text-[13px]">{stat.label}</dt>
+                  <dd className="text-2xl font-medium leading-none tracking-[-0.03em] text-white sm:text-3xl">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/homes" variant="inverse" className="min-h-11!">
                 Search all homes
@@ -72,39 +88,10 @@ export default function AreasPage() {
                 Ask about an area
               </ButtonLink>
             </div>
-            <dl className="mt-9 grid max-w-lg grid-cols-3 divide-x divide-white/15 rounded-2xl bg-white/[0.06] ring-1 ring-white/15">
-              {[
-                { value: String(guides.length), label: "community guides" },
-                { value: String(searchPlaces.length), label: "towns and areas" },
-                { value: String(regions.length), label: "regions" },
-              ].map((stat) => (
-                <div key={stat.label} className="flex flex-col-reverse px-4 py-4 sm:px-5">
-                  <dt className="mt-1 text-xs leading-snug text-white/70 sm:text-[13px]">{stat.label}</dt>
-                  <dd className="text-2xl font-medium leading-none tracking-[-0.03em] text-white sm:text-3xl">{stat.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
 
-          {/* Mosaic: one tall photo, two small, one wide */}
-          <div aria-hidden className="grid h-[300px] grid-cols-3 grid-rows-2 gap-2.5 sm:h-[400px] sm:gap-3 lg:h-[440px]">
-            {MOSAIC.map((src, i) => (
-              <div
-                key={src}
-                className={`relative overflow-hidden rounded-2xl ring-1 ring-white/15 ${
-                  i === 0 ? "row-span-2" : i === 3 ? "col-span-2" : ""
-                }`}
-              >
-                <Image
-                  src={src}
-                  alt=""
-                  fill
-                  priority={i === 0}
-                  sizes={i === 0 || i === 3 ? "(min-width: 1024px) 340px, 66vw" : "(min-width: 1024px) 170px, 33vw"}
-                  className="object-cover"
-                />
-              </div>
-            ))}
+          <div className="h-[460px] overflow-hidden rounded-2xl bg-cloud shadow-[0_40px_80px_-30px_rgb(0_0_0/0.6)] ring-1 ring-white/20 sm:h-[540px] lg:h-[580px]">
+            <CommunityMap pins={pins} regions={regions.map((r) => r.region)} />
           </div>
         </Container>
       </section>
@@ -191,7 +178,10 @@ export default function AreasPage() {
               return (
                 <li key={region} className="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-line sm:p-7">
                   <div className="flex items-start gap-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue text-white">
+                    <span
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white"
+                      style={{ background: REGION_COLORS[region] }}
+                    >
                       <Icon name={info.icon} size={20} />
                     </span>
                     <div>

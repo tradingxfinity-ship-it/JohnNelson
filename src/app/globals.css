@@ -1693,3 +1693,85 @@ html:has(dialog[open]) {
   color: #002868;
   text-decoration: none;
 }
+
+/* Explore Communities map (CommunityMapClient) */
+.community-map .leaflet-tile-pane {
+  filter: saturate(0.45) contrast(0.95) brightness(1.04);
+}
+.community-pin {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  transition: opacity 0.25s;
+}
+.community-pin-dot {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--pin);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+  transition: transform 0.15s;
+}
+.community-pin-guide .community-pin-dot {
+  width: 22px;
+  height: 22px;
+  margin: -2px 0 0 -2px;
+  box-shadow: 0 0 0 3px var(--pin), 0 3px 10px rgb(0 0 0 / 0.35);
+}
+.community-pin-label {
+  display: none;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #fff;
+  color: #002868;
+  font: 600 12px/1.4 var(--font-instrument-sans), system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+}
+.community-pin-guide .community-pin-label,
+.community-map-labels .community-pin-label,
+.community-active .community-pin-label,
+.leaflet-marker-icon:hover .community-pin-label,
+.leaflet-marker-icon:focus-visible .community-pin-label {
+  display: block;
+}
+.leaflet-marker-icon:hover .community-pin-dot {
+  transform: scale(1.2);
+}
+.community-popup {
+  display: grid;
+  gap: 4px;
+  min-width: 170px;
+  font-family: var(--font-instrument-sans), system-ui, sans-serif;
+  color: #002868;
+}
+.community-popup strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.community-popup-region {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.community-popup-link {
+  display: block;
+  margin-top: 4px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #002868;
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.community-popup-guide {
+  background: #fff;
+  color: #002868 !important;
+  box-shadow: inset 0 0 0 1px #e3e7ed;
+}
