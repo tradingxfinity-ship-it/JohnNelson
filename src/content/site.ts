@@ -168,6 +168,9 @@ export const site = {
     phoneDisplay: "(210) 870-7340",
     phoneHref: "tel:+12108707340",
     email: "getitsoldsa@gmail.com",
+    /** Irma's direct line (from John, December 2026) */
+    irmaPhoneDisplay: "(210) 685-7684",
+    irmaPhoneHref: "tel:+12106857684",
     addressLines: ["14439 NW Military Hwy, Suite 108-478", "San Antonio, TX 78231"],
   },
 
@@ -262,6 +265,7 @@ export const navLinks: (NavLink | NavGroup)[] = [
   { href: "/buy", label: "Buy" },
   { href: "/sell", label: "Sell" },
   { label: "Who we help", children: specialties },
+  { href: "/areas", label: "Explore Communities" },
   { href: "/listings", label: "Our listings" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/blog", label: "Blog" },

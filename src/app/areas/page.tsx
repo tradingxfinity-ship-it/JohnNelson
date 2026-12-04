@@ -2,59 +2,196 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { InquirySection } from "@/components/InquirySection";
-import { Container, Eyebrow, Section } from "@/components/ui";
+import { Icon, type IconName } from "@/components/Sections";
+import { ButtonLink, Container, Eyebrow, Section } from "@/components/ui";
 import { areas, publishedAreas } from "@/content/areas";
+import { getSearchPlace, placesByRegion, searchPlaces, type Region } from "@/content/searchPlaces";
+import { CONTACT_HREF } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Areas We Serve near San Antonio",
+  title: "Explore Communities near San Antonio",
   description:
-    "San Antonio, Hill Country, and Canyon Lake areas where John and Irma Nelson of Get It Sold Realty help people buy and sell homes and land.",
+    "Explore communities across San Antonio, the Hill Country, and Canyon Lake: community guides and homes for sale by area from John and Irma Nelson of Get It Sold Realty.",
   alternates: { canonical: "/areas" },
   ...(publishedAreas.length ? {} : { robots: { index: false, follow: false } }),
 };
 
+/** Where each region is and an icon for it. Geography only (fair housing: never who lives there). */
+const REGION_INFO: Record<Region, { body: string; icon: IconName }> = {
+  "San Antonio": { body: "The city and the small cities inside it, close to downtown.", icon: "home" },
+  "North San Antonio": { body: "Along US-281 and Loop 1604 on the north side.", icon: "road" },
+  "Northwest San Antonio": { body: "Out I-10 and Bandera Road toward the Hill Country.", icon: "tree" },
+  "Texas Hill Country": { body: "Lakes, rivers, small towns, and acreage north and west of the city.", icon: "wave" },
+  "Northeast & I-35 Corridor": { body: "Along I-35 toward New Braunfels and Seguin.", icon: "map" },
+  "West & Southwest": { body: "Small towns and open land west of the city.", icon: "pin" },
+  "South & Southeast": { body: "Country towns and acreage south and east of the city.", icon: "smallHome" },
+};
+
 export default function AreasPage() {
-  // Until the first page is approved, list the drafts so they can be reviewed
-  const shown = publishedAreas.length ? publishedAreas : areas;
+  // Until the first guide is approved, list the drafts so they can be reviewed
+  const guides = publishedAreas.length ? publishedAreas : areas;
+  const guideSlugs = new Set(guides.map((g) => g.slug));
+  const regions = placesByRegion();
 
   return (
     <>
-      <Section className="pt-10! lg:pt-16!">
-        <Container>
-          <div className="max-w-2xl">
-            <Eyebrow>Areas we serve</Eyebrow>
-            <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl">
-              San Antonio, the Hill Country, and Canyon Lake.
+      {/* Intro */}
+      <Section className="pb-12! pt-10! lg:pb-14! lg:pt-14!">
+        <Container className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-14">
+          <div>
+            <Eyebrow>Explore communities</Eyebrow>
+            <h1 className="text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.035em] sm:text-5xl lg:text-[3.5rem]">
+              Explore communities around San Antonio.
             </h1>
-            <p className="mt-5 text-lg leading-relaxed">
-              Every area has its own rules, costs, and things to check. Choose one to see what John and Irma look at
-              before you buy or sell there.
+            <p className="mt-5 max-w-2xl text-base leading-relaxed sm:text-[17px]">
+              From city neighborhoods to Hill Country acreage and lake homes. Read a community guide to see what John and
+              Irma check before you buy or sell there, or browse homes for sale by area.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/homes" className="min-h-11!">
+                Search all homes
+              </ButtonLink>
+              <ButtonLink href={CONTACT_HREF} variant="secondary" className="min-h-11!">
+                Ask about an area
+              </ButtonLink>
+            </div>
+          </div>
+          <dl className="grid grid-cols-3 gap-2 sm:gap-3">
+            {[
+              { value: String(guides.length), label: "community guides" },
+              { value: String(searchPlaces.length), label: "towns and areas" },
+              { value: String(regions.length), label: "regions" },
+            ].map((s) => (
+              <div key={s.label} className="flex flex-col-reverse rounded-xl bg-blue px-4 py-4 sm:px-5 sm:py-5">
+                <dt className="mt-1 text-xs leading-snug text-white/75 sm:text-[13px]">{s.label}</dt>
+                <dd className="text-3xl font-medium leading-none tracking-[-0.03em] text-white sm:text-4xl">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </Section>
+
+      {/* Community guides */}
+      <Section className="border-t border-line py-14! lg:py-18!">
+        <Container>
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <Eyebrow>Community guides</Eyebrow>
+              <h2 className="text-[1.75rem] font-medium leading-tight sm:text-3xl lg:text-[2.125rem]">
+                Get to know the area before you move.
+              </h2>
+            </div>
+            <p className="max-w-sm text-[15px] leading-relaxed md:text-right">
+              Local costs, rules, and what to check, written by the team that sells there.
             </p>
           </div>
-          <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {shown.map((a, i) => (
-              <li key={a.slug} className="group relative">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-cloud">
-                  <Image
-                    src={a.image.src}
-                    alt=""
-                    fill
-                    priority={i === 0}
-                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                  />
-                </div>
-                <h2 className="mt-4 text-xl font-medium">
-                  <Link href={`/areas/${a.slug}`} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline focus-visible:underline">
-                    {a.name}
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {guides.map((a, i) => {
+              const place = getSearchPlace(a.slug);
+              return (
+                <li
+                  key={a.slug}
+                  className="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-line transition-shadow duration-200 hover:shadow-[0_24px_50px_-28px_rgb(0_40_104/0.45)]"
+                >
+                  <Link href={`/areas/${a.slug}`} className="relative block aspect-[16/10] overflow-hidden">
+                    <Image
+                      src={a.image.src}
+                      alt=""
+                      fill
+                      priority={i === 0}
+                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    />
+                    <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-blue/80 via-blue/10 to-transparent" />
+                    <span className="absolute bottom-4 left-5 flex items-center gap-2 text-xl font-medium text-white">
+                      <Icon name="pin" size={18} className="text-red-light" />
+                      {a.name}
+                    </span>
                   </Link>
-                </h2>
-                <p className="mt-2 text-[15px] leading-relaxed">{a.description}</p>
-              </li>
-            ))}
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <p className="flex-1 text-[15px] leading-relaxed">{a.description}</p>
+                    <div className="mt-5 flex flex-wrap items-center gap-2">
+                      <Link
+                        href={`/areas/${a.slug}`}
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-blue px-4 text-sm font-medium text-white transition-colors hover:bg-blue/90"
+                      >
+                        Read the guide <span aria-hidden>→</span>
+                      </Link>
+                      {place && (
+                        <Link
+                          href={`/homes-for-sale/${place.slug}`}
+                          className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm font-medium text-blue transition-colors hover:border-blue"
+                        >
+                          Homes for sale
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </Container>
       </Section>
+
+      {/* Every area, by region */}
+      <Section className="bg-cloud py-14! lg:py-18!">
+        <Container>
+          <div className="max-w-2xl">
+            <Eyebrow>Homes by community</Eyebrow>
+            <h2 className="text-[1.75rem] font-medium leading-tight sm:text-3xl lg:text-[2.125rem]">
+              Browse homes in {searchPlaces.length} towns and areas.
+            </h2>
+            <p className="mt-3 text-base leading-relaxed sm:text-[17px]">
+              Choose a community to see homes for sale there. Areas with a <span className="font-medium text-blue">guide</span>{" "}
+              have one marked.
+            </p>
+          </div>
+          <ul className="mt-8 grid gap-4 md:grid-cols-2">
+            {regions.map(({ region, places }) => {
+              const info = REGION_INFO[region];
+              return (
+                <li key={region} className="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-line sm:p-7">
+                  <div className="flex items-start gap-4">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue text-white">
+                      <Icon name={info.icon} size={20} />
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-medium leading-snug">
+                        {region} <span className="text-sm font-normal text-slate">({places.length})</span>
+                      </h3>
+                      <p className="mt-0.5 text-[14px] leading-snug">{info.body}</p>
+                    </div>
+                  </div>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {places.map((p) => (
+                      <li key={p.slug} className="flex">
+                        <Link
+                          href={`/homes-for-sale/${p.slug}`}
+                          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line px-3 text-sm font-medium text-blue transition-colors hover:border-blue hover:bg-blue hover:text-white"
+                        >
+                          <Icon name="pin" size={14} className="text-red" />
+                          {p.name}
+                        </Link>
+                        {guideSlugs.has(p.slug) && (
+                          <Link
+                            href={`/areas/${p.slug}`}
+                            className="-ml-px inline-flex min-h-9 items-center rounded-full bg-red/10 px-2.5 text-xs font-medium text-red hover:bg-red hover:text-white"
+                            aria-label={`${p.name} community guide`}
+                          >
+                            guide
+                          </Link>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
+          </ul>
+        </Container>
+      </Section>
+
       <InquirySection />
     </>
   );

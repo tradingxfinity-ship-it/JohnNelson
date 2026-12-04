@@ -92,6 +92,30 @@ export default function Home() {
               <h1 className="text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[4.5rem] xl:text-[5rem]">
                 {site.hero.heading}
               </h1>
+              {/* Experience front and center */}
+              <ul className="mt-7 flex flex-wrap items-stretch gap-2.5" aria-label="Experience">
+                <li className="flex items-center gap-3 rounded-2xl bg-blue py-2.5 pl-3 pr-5 text-white">
+                  <span className="text-3xl font-semibold leading-none tracking-[-0.03em] text-white sm:text-4xl">40+</span>
+                  <span className="text-[13px] leading-tight text-white/80">
+                    years of combined
+                    <br />
+                    experience
+                  </span>
+                </li>
+                <li className="flex items-center gap-2.5 rounded-2xl bg-cloud px-4 py-2.5 text-blue ring-1 ring-line">
+                  <span className="text-2xl font-semibold leading-none tracking-[-0.03em]">{site.stats[0].value}</span>
+                  <span className="text-[13px] leading-tight">{site.stats[0].label}</span>
+                </li>
+                <li className="flex items-center gap-2.5 rounded-2xl bg-cloud px-4 py-2.5 text-blue ring-1 ring-line">
+                  <span className="text-2xl font-semibold leading-none tracking-[-0.03em]">{site.zillow.rating}</span>
+                  <span className="text-[13px] leading-tight">
+                    <span aria-hidden className="block text-red">
+                      ★★★★★
+                    </span>
+                    on Zillow
+                  </span>
+                </li>
+              </ul>
             </div>
             <div>
               <p className="text-xl leading-relaxed sm:text-2xl sm:leading-snug">{site.hero.body}</p>

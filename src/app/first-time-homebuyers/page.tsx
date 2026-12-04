@@ -150,10 +150,10 @@ export default function FirstTimeHomebuyersPage() {
             </div>
             <dl className="grid gap-4 border-t border-white/20 pt-6 text-[15px] lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
               <div>
-                <dt className="text-sm text-white/70">Call</dt>
+                <dt className="text-sm text-white/70">Call Irma directly</dt>
                 <dd className="mt-1">
-                  <a href={site.contact.phoneHref} className="text-lg font-medium text-white underline-offset-4 hover:underline">
-                    {site.contact.phoneDisplay}
+                  <a href={site.contact.irmaPhoneHref} className="text-lg font-medium text-white underline-offset-4 hover:underline">
+                    {site.contact.irmaPhoneDisplay}
                   </a>
                 </dd>
               </div>
@@ -185,8 +185,8 @@ export default function FirstTimeHomebuyersPage() {
           note: (
             <>
               Or call Irma at{" "}
-              <a href={site.contact.phoneHref} className="font-medium text-blue underline underline-offset-4">
-                {site.contact.phoneDisplay}
+              <a href={site.contact.irmaPhoneHref} className="font-medium text-blue underline underline-offset-4">
+                {site.contact.irmaPhoneDisplay}
               </a>
               . <span lang="es">Se habla español.</span>
             </>

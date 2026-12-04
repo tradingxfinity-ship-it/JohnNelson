@@ -142,6 +142,7 @@ type Profile = {
   pill: { label: ReactNode; icon: string };
   stats: [{ value: string; label: string }, { value: string; label: string }];
   glance: string[];
+  phone: { display: string; href: string };
   note?: string;
 };
 
@@ -166,6 +167,7 @@ const IRMA: Profile = {
     { value: TEAM_YEARS, label: "years combined with John" },
   ],
   glance: IRMA_GLANCE,
+  phone: { display: site.contact.irmaPhoneDisplay, href: site.contact.irmaPhoneHref },
 };
 
 const JOHN: Profile = {
@@ -239,6 +241,7 @@ const JOHN: Profile = {
     "Investment property and land",
     "Community outreach and recovery ministry",
   ],
+  phone: { display: site.contact.phoneDisplay, href: site.contact.phoneHref },
   note: `Texas license #${site.brokerage.license}`,
 };
 
@@ -316,9 +319,9 @@ function PersonProfile({ p, reverse = false, className = "" }: { p: Profile; rev
                 Talk to {p.first}
               </ButtonLink>
               <p className="mt-3 text-center text-sm">
-                or call{" "}
-                <a href={site.contact.phoneHref} className="font-medium text-blue underline-offset-4 hover:underline">
-                  {site.contact.phoneDisplay}
+                or call {p.first} at{" "}
+                <a href={p.phone.href} className="font-medium text-blue underline-offset-4 hover:underline">
+                  {p.phone.display}
                 </a>
               </p>
               {p.note && <p className="mt-2 text-center text-xs text-slate">{p.note}</p>}

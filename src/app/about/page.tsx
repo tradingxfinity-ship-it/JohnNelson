@@ -241,6 +241,12 @@ export default function AboutPage() {
             <article className="bg-white p-7 sm:p-10">
               <p className="text-sm font-medium text-red">Irma Nelson</p>
               <p className="mt-1 text-[13px]">Real Estate Agent · Buyer &amp; Seller Specialist · English &amp; Spanish</p>
+              <p className="mt-1 text-[13px]">
+                Direct:{" "}
+                <a href={site.contact.irmaPhoneHref} className="font-medium text-blue underline-offset-4 hover:underline">
+                  {site.contact.irmaPhoneDisplay}
+                </a>
+              </p>
               <h3 className="mt-3 text-2xl font-medium">Finding the right home, not just a house</h3>
               <p className="mt-4 leading-relaxed">
                 Irma has {IRMA_YEARS} years of experience representing buyers and sellers across San Antonio and the Texas

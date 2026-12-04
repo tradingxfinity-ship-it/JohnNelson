@@ -39,7 +39,7 @@ export function Header() {
     // Area search pages belong to Search homes
     (href === "/homes" && pathname.startsWith("/homes-for-sale/"));
   const linkClass = (href: string) =>
-    `relative py-2 text-[15px] font-medium transition-colors hover:text-blue ${
+    `relative whitespace-nowrap py-2 text-[15px] font-medium transition-colors hover:text-blue ${
       isActive(href) ? "text-blue after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-red" : "text-slate"
     }`;
 
@@ -54,8 +54,8 @@ export function Header() {
       <Container className="flex h-[76px] items-center justify-between gap-6 sm:h-[84px] lg:h-[96px]">
         <Logo />
 
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-5 xl:gap-7">
+        <nav aria-label="Main" className="hidden xl:block">
+          <ul className="flex items-center gap-6 2xl:gap-8">
             {navLinks.map((link) =>
               "children" in link ? (
                 <li key={link.label}>
@@ -79,7 +79,7 @@ export function Header() {
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-blue lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-blue xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
@@ -92,7 +92,7 @@ export function Header() {
         </div>
       </Container>
 
-      <div id="mobile-menu" hidden={!open} className="border-t border-line bg-white lg:hidden">
+      <div id="mobile-menu" hidden={!open} className="border-t border-line bg-white xl:hidden">
         <Container className="py-3">
           <nav aria-label="Mobile">
             <ul>
@@ -181,7 +181,7 @@ function NavDropdown({ group, pathname }: { group: NavGroup; pathname: string })
         aria-expanded={open}
         aria-controls="nav-who-we-help"
         onClick={() => setOpen((o) => !o)}
-        className={`relative flex items-center gap-1.5 py-2 text-[15px] font-medium transition-colors hover:text-blue ${
+        className={`relative flex items-center gap-1.5 whitespace-nowrap py-2 text-[15px] font-medium transition-colors hover:text-blue ${
           active || open ? "text-blue" : "text-slate"
         } ${active ? "after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-red" : ""}`}
       >
