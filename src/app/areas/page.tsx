@@ -27,6 +27,18 @@ const REGION_INFO: Record<Region, { body: string; icon: IconName }> = {
   "South & Southeast": { body: "Country towns and acreage south and east of the city.", icon: "smallHome" },
 };
 
+/** Sold homes for the faded background behind the intro */
+const COLLAGE = [
+  "/images/portfolio/26.webp",
+  "/images/portfolio/01.webp",
+  "/images/portfolio/12.webp",
+  "/images/portfolio/22.webp",
+  "/images/portfolio/28.webp",
+  "/images/portfolio/04.webp",
+  "/images/portfolio/14.webp",
+  "/images/portfolio/08.webp",
+];
+
 export default function AreasPage() {
   // Until the first guide is approved, list the drafts so they can be reviewed
   const guides = publishedAreas.length ? publishedAreas : areas;
@@ -35,8 +47,19 @@ export default function AreasPage() {
 
   return (
     <>
-      {/* Intro */}
-      <Section className="pb-12! pt-10! lg:pb-14! lg:pt-14!">
+      {/* Intro, over a faded collage of homes the team has sold */}
+      <Section className="relative isolate overflow-hidden pb-12! pt-10! lg:pb-14! lg:pt-14!">
+        <div aria-hidden className="absolute inset-0 -z-20 grid grid-cols-2 grid-rows-3 gap-1.5 sm:grid-cols-4 sm:grid-rows-2">
+          {COLLAGE.map((src, i) => (
+            <div key={src} className={`relative ${i >= 6 ? "hidden sm:block" : ""}`}>
+              <Image src={src} alt="" fill loading="eager" sizes="(min-width: 640px) 25vw, 50vw" className="object-cover" />
+            </div>
+          ))}
+        </div>
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-white/90 via-white/85 to-white/95 lg:bg-gradient-to-r lg:from-white/95 lg:via-white/80 lg:to-white/45"
+        />
         <Container className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-14">
           <div>
             <Eyebrow>Explore communities</Eyebrow>
