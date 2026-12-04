@@ -27,16 +27,12 @@ const REGION_INFO: Record<Region, { body: string; icon: IconName }> = {
   "South & Southeast": { body: "Country towns and acreage south and east of the city.", icon: "smallHome" },
 };
 
-/** Sold homes for the faded background behind the intro */
-const COLLAGE = [
-  "/images/portfolio/26.webp",
+/** Sold homes in the intro mosaic: tall, small, small, wide */
+const MOSAIC = [
   "/images/portfolio/01.webp",
-  "/images/portfolio/12.webp",
   "/images/portfolio/22.webp",
-  "/images/portfolio/28.webp",
-  "/images/portfolio/04.webp",
-  "/images/portfolio/14.webp",
-  "/images/portfolio/08.webp",
+  "/images/portfolio/12.webp",
+  "/images/portfolio/26.webp",
 ];
 
 export default function AreasPage() {
@@ -47,52 +43,71 @@ export default function AreasPage() {
 
   return (
     <>
-      {/* Intro, over a faded collage of homes the team has sold */}
-      <Section className="relative isolate overflow-hidden pb-12! pt-10! lg:pb-14! lg:pt-14!">
-        <div aria-hidden className="absolute inset-0 -z-20 grid grid-cols-2 grid-rows-3 gap-1.5 sm:grid-cols-4 sm:grid-rows-2">
-          {COLLAGE.map((src, i) => (
-            <div key={src} className={`relative ${i >= 6 ? "hidden sm:block" : ""}`}>
-              <Image src={src} alt="" fill loading="eager" sizes="(min-width: 640px) 25vw, 50vw" className="object-cover" />
-            </div>
-          ))}
-        </div>
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-gradient-to-b from-white/90 via-white/85 to-white/95 lg:bg-gradient-to-r lg:from-white/95 lg:via-white/80 lg:to-white/45"
-        />
-        <Container className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-14">
+      {/* Intro: blue hero with a mosaic of homes the team has sold */}
+      <section className="relative isolate overflow-hidden bg-blue text-white">
+        <div aria-hidden className="absolute -left-40 top-1/3 -z-10 h-[28rem] w-[28rem] rounded-full bg-white/[0.03]" />
+        <div aria-hidden className="absolute -right-32 -top-32 -z-10 h-[30rem] w-[30rem] rounded-full bg-red/10 blur-3xl" />
+        <Container className="grid gap-10 py-12 lg:grid-cols-[6fr_5fr] lg:items-center lg:gap-14 lg:py-16">
           <div>
-            <Eyebrow>Explore communities</Eyebrow>
-            <h1 className="text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.035em] sm:text-5xl lg:text-[3.5rem]">
+            <p className="mb-4 flex items-center gap-3 text-[13px] font-medium text-white/80">
+              <span aria-hidden className="h-px w-8 bg-red-light" />
+              Explore communities
+            </p>
+            <h1 className="text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.25rem]">
               Explore communities around San Antonio.
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed sm:text-[17px]">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-[17px]">
               From city neighborhoods to Hill Country acreage and lake homes. Read a community guide to see what John and
               Irma check before you buy or sell there, or browse homes for sale by area.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/homes" className="min-h-11!">
+              <ButtonLink href="/homes" variant="inverse" className="min-h-11!">
                 Search all homes
               </ButtonLink>
-              <ButtonLink href={CONTACT_HREF} variant="secondary" className="min-h-11!">
+              <ButtonLink
+                href={CONTACT_HREF}
+                variant="secondary"
+                className="min-h-11! border-white/40! bg-transparent! text-white! hover:bg-white/10!"
+              >
                 Ask about an area
               </ButtonLink>
             </div>
+            <dl className="mt-9 grid max-w-lg grid-cols-3 divide-x divide-white/15 rounded-2xl bg-white/[0.06] ring-1 ring-white/15">
+              {[
+                { value: String(guides.length), label: "community guides" },
+                { value: String(searchPlaces.length), label: "towns and areas" },
+                { value: String(regions.length), label: "regions" },
+              ].map((stat) => (
+                <div key={stat.label} className="flex flex-col-reverse px-4 py-4 sm:px-5">
+                  <dt className="mt-1 text-xs leading-snug text-white/70 sm:text-[13px]">{stat.label}</dt>
+                  <dd className="text-2xl font-medium leading-none tracking-[-0.03em] text-white sm:text-3xl">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <dl className="grid grid-cols-3 gap-2 sm:gap-3">
-            {[
-              { value: String(guides.length), label: "community guides" },
-              { value: String(searchPlaces.length), label: "towns and areas" },
-              { value: String(regions.length), label: "regions" },
-            ].map((s) => (
-              <div key={s.label} className="flex flex-col-reverse rounded-xl bg-blue px-4 py-4 sm:px-5 sm:py-5">
-                <dt className="mt-1 text-xs leading-snug text-white/75 sm:text-[13px]">{s.label}</dt>
-                <dd className="text-3xl font-medium leading-none tracking-[-0.03em] text-white sm:text-4xl">{s.value}</dd>
+
+          {/* Mosaic: one tall photo, two small, one wide */}
+          <div aria-hidden className="grid h-[300px] grid-cols-3 grid-rows-2 gap-2.5 sm:h-[400px] sm:gap-3 lg:h-[440px]">
+            {MOSAIC.map((src, i) => (
+              <div
+                key={src}
+                className={`relative overflow-hidden rounded-2xl ring-1 ring-white/15 ${
+                  i === 0 ? "row-span-2" : i === 3 ? "col-span-2" : ""
+                }`}
+              >
+                <Image
+                  src={src}
+                  alt=""
+                  fill
+                  priority={i === 0}
+                  sizes={i === 0 || i === 3 ? "(min-width: 1024px) 340px, 66vw" : "(min-width: 1024px) 170px, 33vw"}
+                  className="object-cover"
+                />
               </div>
             ))}
-          </dl>
+          </div>
         </Container>
-      </Section>
+      </section>
 
       {/* Community guides */}
       <Section className="border-t border-line py-14! lg:py-18!">
