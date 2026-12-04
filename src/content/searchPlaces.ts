@@ -200,6 +200,13 @@ export const PLACE_COORDS: Record<string, [number, number]> = {
 
 export const getSearchPlace = (slug: string) => searchPlaces.find((p) => p.slug === slug);
 
+/** A named area from what someone typed, e.g. "stone oak" or "saint hedwig", ignoring case and periods. */
+export function findPlaceByName(typed: string) {
+  const norm = (s: string) => s.toLowerCase().replace(/\./g, "").replace(/\s+/g, " ").trim();
+  const t = norm(typed);
+  return searchPlaces.find((p) => norm(p.name) === t || p.cities.some((c) => norm(c) === t));
+}
+
 /** Search places grouped by region, in REGIONS order. */
 export const placesByRegion = () =>
   REGIONS.map((region) => ({ region, places: searchPlaces.filter((p) => p.region === region) })).filter((g) => g.places.length);

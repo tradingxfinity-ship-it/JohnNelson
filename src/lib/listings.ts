@@ -1,4 +1,5 @@
 import "server-only";
+import { findPlaceByName } from "@/content/searchPlaces";
 import { site } from "@/content/site";
 
 /**
@@ -29,7 +30,10 @@ const REVALIDATE_SECONDS = 60 * 60;
  * only expired and withdrawn listings on IDX displays (rule 18.3.9), so active,
  * under-contract, and pending listings are shown.
  */
-const DISPLAY_STATUSES = ["Active", "ActiveUnderContract", "Pending"];
+const DISPLAY_STATUSES = ["Active", "ActiveUnderContract", "Active Under Contract", "Pending"];
+
+/** Only displayable statuses, and never a listing whose seller opted out of internet display (MLS rule 18.2.3). */
+const DISPLAY_FILTER = `(${DISPLAY_STATUSES.map((s) => `StandardStatus eq '${s}'`).join(" or ")}) and InternetEntireListingDisplayYN ne false`;
 
 export function feedConfigured() {
   return Boolean(process.env.LERA_RESO_URL && process.env.LERA_RESO_TOKEN);
@@ -49,8 +53,9 @@ export async function getListing(key: string): Promise<{ listing: Listing; sourc
   const local = siteListings().find((l) => l.ListingKey === key);
   if (local) return { listing: local, source: "site" };
   if (!feedConfigured()) return null;
-  const rows = await leraQuery({ filter: `ListingKey eq '${key.replace(/'/g, "''")}'`, top: 1, skip: 0 });
-  const listing = rows.value.map(fromReso).find(displayable);
+  // Same rules as search: a listing hidden from search can't be opened by its address either
+  const rows = await leraQuery({ filter: `ListingKey eq '${key.replace(/'/g, "''")}' and ${DISPLAY_FILTER}`, top: 1, skip: 0 });
+  const listing = rows.value.filter(allowed).map(fromReso).find(displayable);
   return listing ? { listing, source: "lera" } : null;
 }
 
@@ -86,22 +91,35 @@ const SELECT = [
 
 type ResoRow = Record<string, unknown> & { Media?: { MediaURL?: string; Order?: number; ImageWidth?: number; ImageHeight?: number }[] };
 
+/** Photo expansion, most specific first: some servers don't accept options inside $expand. */
+const MEDIA_EXPANDS = ["Media($select=MediaURL,Order,ImageWidth,ImageHeight;$orderby=Order)", "Media"];
+
 async function leraQuery({ filter, top, skip, orderby }: { filter: string; top: number; skip: number; orderby?: string }) {
-  const params = new URLSearchParams({
-    $filter: filter,
-    $top: String(top),
-    $skip: String(skip),
-    $select: SELECT,
-    $expand: "Media($select=MediaURL,Order,ImageWidth,ImageHeight;$orderby=Order)",
-    $count: "true",
-  });
-  if (orderby) params.set("$orderby", orderby);
-  const res = await fetch(`${process.env.LERA_RESO_URL!.replace(/\/$/, "")}/Property?${params}`, {
-    headers: { Authorization: `Bearer ${process.env.LERA_RESO_TOKEN}`, Accept: "application/json" },
-    next: { revalidate: REVALIDATE_SECONDS, tags: ["lera"] },
-  });
-  if (!res.ok) throw new Error(`LERA feed request failed (${res.status})`);
-  return (await res.json()) as { value: ResoRow[]; "@odata.count"?: number };
+  let lastStatus = 0;
+  for (const expand of MEDIA_EXPANDS) {
+    const params = new URLSearchParams({
+      $filter: filter,
+      $top: String(top),
+      $skip: String(skip),
+      $select: SELECT,
+      $expand: expand,
+      $count: "true",
+    });
+    if (orderby) params.set("$orderby", orderby);
+    const res = await fetch(`${process.env.LERA_RESO_URL!.replace(/\/$/, "")}/Property?${params}`, {
+      headers: { Authorization: `Bearer ${process.env.LERA_RESO_TOKEN}`, Accept: "application/json" },
+      next: { revalidate: REVALIDATE_SECONDS, tags: ["lera"] },
+    });
+    if (res.ok) {
+      const data = (await res.json()) as { value: ResoRow[]; "@odata.count"?: number };
+      // Keep photos in order even when the server ignored the nested $orderby
+      for (const row of data.value) row.Media?.sort((a, b) => (a.Order ?? 0) - (b.Order ?? 0));
+      return data;
+    }
+    lastStatus = res.status;
+    if (res.status !== 400) break;
+  }
+  throw new Error(`LERA feed request failed (${lastStatus})`);
 }
 
 const LERA_SORTS: Record<SortKey, string> = {
@@ -111,16 +129,23 @@ const LERA_SORTS: Record<SortKey, string> = {
   size: "LivingArea desc",
 };
 
+const titleCase = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .replace(/(^|[\s-])([a-z])/g, (_, sep: string, c: string) => sep + c.toUpperCase());
+
 async function searchLera(f: ListingFilters, oursOnly = false): Promise<ListingResults> {
   const q = (s: string) => `'${s.replace(/'/g, "''")}'`;
-  const clauses = [
-    `(${DISPLAY_STATUSES.map((s) => `StandardStatus eq ${q(s)}`).join(" or ")})`,
-    // Sellers who opted out of internet display are never shown (MLS rule 18.2.3)
-    "InternetEntireListingDisplayYN ne false",
-  ];
+  const clauses = [DISPLAY_FILTER];
   if (oursOnly) clauses.push(`ListOfficeMlsId eq ${q(process.env.LERA_OFFICE_MLS_ID!)}`);
+  // A typed city or ZIP. Matched exactly (some MLS servers don't support text functions like contains or tolower):
+  // a five-digit ZIP, one of our named areas (Stone Oak, St. Hedwig…), or a city name in title case.
   const area = f.area?.trim();
-  if (area) clauses.push(/^\d{5}$/.test(area) ? `PostalCode eq ${q(area)}` : `contains(tolower(City), ${q(area.toLowerCase())})`);
+  const typedPlace = area && !/^\d{5}$/.test(area) ? findPlaceByName(area) : undefined;
+  if (area && /^\d{5}$/.test(area)) clauses.push(`PostalCode eq ${q(area)}`);
+  else if (typedPlace && !f.place) f = { ...f, place: typedPlace };
+  else if (area) clauses.push(`City eq ${q(titleCase(area))}`);
   if (f.place) {
     const either = [...f.place.cities.map((c) => `City eq ${q(c)}`), ...f.place.zips.map((z) => `PostalCode eq ${q(z)}`)];
     if (either.length) clauses.push(`(${either.join(" or ")})`);
@@ -140,7 +165,7 @@ async function searchLera(f: ListingFilters, oursOnly = false): Promise<ListingR
   const data = await leraQuery({ ...query, orderby: LERA_SORTS[f.sort ?? "newest"] }).catch(() =>
     leraQuery({ ...query, orderby: "ModificationTimestamp desc" }),
   );
-  const listings = data.value.map(fromReso).filter(displayable);
+  const listings = data.value.filter(allowed).map(fromReso).filter(displayable);
   return {
     listings,
     total: data["@odata.count"] ?? listings.length,
@@ -184,6 +209,9 @@ function fromReso(r: ResoRow): Listing {
     isOurs: ours,
   };
 }
+
+/** Checked again here in case a server ignores part of the filter. */
+const allowed = (r: ResoRow) => r.InternetEntireListingDisplayYN !== false;
 
 function displayable(l: Listing) {
   return Boolean(l.ListingKey) && DISPLAY_STATUSES.includes(l.StandardStatus);
