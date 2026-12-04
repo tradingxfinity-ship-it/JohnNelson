@@ -24,8 +24,12 @@ export * from "./listingFormat";
 /** LERA allows refreshing no less often than every 12 hours; read the feed hourly. */
 const REVALIDATE_SECONDS = 60 * 60;
 
-/** Statuses that may be shown. Expired and withdrawn listings are never displayed (MLS rule 18.3.12). */
-const DISPLAY_STATUSES = ["Active", "ActiveUnderContract", "Pending"];
+/**
+ * Statuses that may be shown. Active only, per our reading of LERA's IDX rules;
+ * expired and withdrawn listings are never displayed (MLS rule 18.3.12). Add
+ * "ActiveUnderContract" or "Pending" only if LERA confirms they're allowed.
+ */
+const DISPLAY_STATUSES = ["Active"];
 
 export function feedConfigured() {
   return Boolean(process.env.LERA_RESO_URL && process.env.LERA_RESO_TOKEN);

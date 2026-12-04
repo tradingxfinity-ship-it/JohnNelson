@@ -81,6 +81,7 @@ From the MLS Rules (Section 18, September 2024 version) and LERA's data agreemen
 - Provide a phone or email for reporting errors in information we add, and fix false information.
 - No misleading co-branding on listing pages.
 - Tell LERA the site displays IDX listings and give LERA access to check it.
+- **Compliance check (December 4, 2026):** listing credit (brokerage, agent, phone) is the same size as the listing text on listing pages and cards; search cards name the listing agent; the feed shows **Active listings only** until LERA confirms Under Contract or Pending may be shown (`DISPLAY_STATUSES` in `src/lib/listings.ts`). LERA revised its MLS Rules on October 27, 2026 (leramls.com, Policies and Procedures): re-check these notes against that version.
 
 ### Legal and disclosures
 - **John supplies all legal details:** brokerage name (now Get It Sold Realty; he left Real Broker in November 2026) and disclosures, licenses, the filled-in TREC "Information About Brokerage Services" form, and the LERA agreements.

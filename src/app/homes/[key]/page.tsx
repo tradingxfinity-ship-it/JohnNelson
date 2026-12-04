@@ -94,8 +94,8 @@ export default async function ListingPage({ params }: Props) {
               >
                 Call {site.contact.phoneDisplay}
               </a>
-              {/* Listing brokerage and agent (MLS rules 18.2.12 and 18.3.4) */}
-              <div className="mt-5 border-t border-line pt-4 text-sm">
+              {/* Listing brokerage and agent (MLS rules 18.2.12 and 18.3.4): no smaller than the listing text */}
+              <div className="mt-5 space-y-0.5 border-t border-line pt-4 text-base text-blue">
                 {l.ListOfficeName && <p>Listing courtesy of {l.ListOfficeName}</p>}
                 {l.ListAgentFullName && <p>Listing agent: {l.ListAgentFullName}</p>}
                 {l.ListOfficePhone && !l.isOurs && <p>Listing office: {l.ListOfficePhone}</p>}

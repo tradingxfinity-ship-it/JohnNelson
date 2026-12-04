@@ -60,8 +60,12 @@ export function ListingCard({ listing, priority = false }: { listing: Listing; p
           ))}
         </p>
       )}
+      {/* Listing brokerage and agent on every listing (MLS rule 18.2.12), no smaller than the listing text */}
       {listing.ListOfficeName && (
-        <p className="mt-2 text-sm">Listing courtesy of {listing.ListOfficeName}</p>
+        <p className="mt-2 text-[15px]">
+          Listing courtesy of {listing.ListOfficeName}
+          {listing.ListAgentFullName && <span className="block">Listing agent: {listing.ListAgentFullName}</span>}
+        </p>
       )}
     </article>
   );
