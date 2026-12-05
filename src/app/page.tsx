@@ -7,6 +7,7 @@ import { InquirySection } from "@/components/InquirySection";
 import { Listings } from "@/components/Listings";
 import { SalesMap } from "@/components/SalesMap";
 import { SoldGallery } from "@/components/SoldGallery";
+import { SpanishCallout } from "@/components/SpanishCallout";
 import { Photo } from "@/components/Photo";
 import { Portrait } from "@/components/AboutTeam";
 import { Icon, type IconName } from "@/components/Sections";
@@ -255,6 +256,8 @@ export default function Home() {
           </div>
         </Container>
       </Section>
+
+      <SpanishCallout />
 
       {/* Why work with us */}
       <section className="relative isolate overflow-hidden bg-blue py-16 text-white lg:py-20">
